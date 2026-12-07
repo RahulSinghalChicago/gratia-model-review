@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Gratia Pearl — Storefront Model Review</title>
 <style>
@@ -20,52 +20,73 @@
     --near-bg: #ede9fe;
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
-    padding-bottom: 92px;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  button {
+    touch-action: manipulation;
+    font-family: inherit;
   }
   header {
     background: #0f172a;
-    color: #f8fafc;
-    padding: 20px 16px 16px;
+    color: #ffffff;
+    padding: 12px 14px;
   }
   .wrap {
     max-width: 1380px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 12px;
+  }
+  @media (min-width: 780px) {
+    .wrap { padding: 0 16px; }
   }
   h1 {
-    margin: 0 0 6px;
-    font-size: 20px;
+    margin: 0 0 3px;
+    font-size: 17px;
     font-weight: 700;
     letter-spacing: -0.01em;
+    color: #ffffff;
   }
   .sub {
     margin: 0;
     font-size: 13px;
-    color: #cbd5e1;
-    line-height: 1.45;
+    color: #e2e8f0;
+    line-height: 1.35;
   }
   .backlog-bar {
     background: #ffffff;
     border-bottom: 1px solid var(--border);
-    padding: 12px 0;
   }
-  .backlog-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .backlog-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+  }
+  .backlog-summary::-webkit-details-marker { display: none; }
+  .backlog-chevron {
+    font-size: 12px;
     color: var(--muted);
-    font-weight: 700;
-    margin-bottom: 8px;
+    transition: transform 0.15s;
   }
+  details[open] .backlog-chevron { transform: rotate(180deg); }
   .backlog-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    padding-bottom: 12px;
   }
   .bchip {
     display: inline-flex;
@@ -102,29 +123,41 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(248, 250, 252, 0.96);
+    background: rgba(248, 250, 252, 0.97);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 10px 0;
+    padding: 8px 0;
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .tabs {
+    flex: 1;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 6px;
-    margin-bottom: 8px;
   }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
     border: 1px solid var(--border);
     background: #ffffff;
     color: var(--ink);
     border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12.5px;
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .tab .cnt {
     font-size: 11px;
@@ -137,10 +170,45 @@
     border-color: #0f172a;
   }
   .tab.active .cnt { color: #cbd5e1; }
+  .filters-toggle {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .filters-toggle.has-active {
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+    background: #eff6ff;
+  }
+  .filter-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #1d4ed8;
+    display: none;
+  }
+  .filters-toggle.has-active .filter-dot { display: inline-block; }
+  .filter-drawer {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .filter-drawer.open { display: block; }
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
   }
   .fbtn {
@@ -148,10 +216,11 @@
     background: #ffffff;
     color: #334155;
     border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 7px 10px;
+    min-height: 36px;
+    font-size: 12.5px;
     cursor: pointer;
-    font-weight: 500;
+    font-weight: 600;
   }
   .fbtn.active {
     background: #e2e8f0;
@@ -160,18 +229,38 @@
     font-weight: 700;
   }
   .search {
-    margin-left: auto;
-    min-width: 210px;
-    flex: 1 1 210px;
-    max-width: 320px;
-    padding: 6px 10px;
+    width: 100%;
+    padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 16px;
     background: #ffffff;
   }
+  @media (min-width: 900px) {
+    .filters-toggle { display: none; }
+    .filter-drawer {
+      display: block;
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .fbtn {
+      padding: 5px 10px;
+      min-height: 30px;
+      font-size: 12px;
+    }
+    .search {
+      margin-left: auto;
+      width: auto;
+      min-width: 210px;
+      flex: 1 1 210px;
+      max-width: 300px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+  }
   .org-section {
-    margin-top: 24px;
+    margin-top: 18px;
   }
   .org-header {
     display: flex;
@@ -188,7 +277,7 @@
     font-weight: 700;
   }
   .org-title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     margin: 0;
   }
@@ -199,8 +288,14 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 600px) {
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
   }
   .card {
     background: var(--card);
@@ -324,33 +419,36 @@
   .attr-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-top: 2px;
-    padding-top: 6px;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 8px;
     border-top: 1px solid #f1f5f9;
   }
   .attr-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
+    min-height: 40px;
   }
   .attr-label {
-    font-size: 11.5px;
+    font-size: 13.5px;
     font-weight: 600;
     color: #334155;
   }
   .attr-btns {
     display: inline-flex;
-    gap: 4px;
+    gap: 8px;
   }
   .tbtn {
     border: 1px solid var(--border);
     background: #f8fafc;
     color: #475569;
-    border-radius: 6px;
-    padding: 3px 7px;
-    font-size: 11px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-height: 38px;
+    min-width: 76px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     line-height: 1.2;
@@ -368,7 +466,7 @@
   }
   .quick-row {
     display: flex;
-    gap: 5px;
+    gap: 6px;
     margin-top: 4px;
   }
   .qbtn {
@@ -376,9 +474,10 @@
     border: 1px solid var(--border);
     background: #f8fafc;
     color: #334155;
-    border-radius: 6px;
-    padding: 4px 6px;
-    font-size: 11px;
+    border-radius: 8px;
+    padding: 7px 8px;
+    min-height: 36px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -388,10 +487,33 @@
   .note-input {
     width: 100%;
     border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 5px 8px;
-    font-size: 12px;
-    margin-top: 4px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 16px;
+    margin-top: 6px;
+  }
+  @media (min-width: 780px) {
+    .attr-list { gap: 4px; }
+    .attr-row { min-height: 32px; gap: 6px; }
+    .attr-label { font-size: 12px; }
+    .attr-btns { gap: 4px; }
+    .tbtn {
+      border-radius: 6px;
+      padding: 4px 9px;
+      min-height: 30px;
+      min-width: 64px;
+      font-size: 12px;
+    }
+    .qbtn {
+      border-radius: 6px;
+      padding: 4px 6px;
+      min-height: 28px;
+      font-size: 11.5px;
+    }
+    .note-input {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
   }
   .empty {
     padding: 40px 16px;
@@ -408,26 +530,34 @@
     background: #0f172a;
     color: #ffffff;
     border-top: 1px solid #334155;
-    padding: 10px 16px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   }
   .bottom-inner {
     max-width: 1380px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
+  .bottom-inner::-webkit-scrollbar { display: none; }
   .pick-summary {
-    font-size: 13px;
-    flex: 1 1 260px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    margin-right: auto;
+    color: #e2e8f0;
   }
   .bar-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
     border: 1px solid #475569;
     background: #1e293b;
     color: #ffffff;
     border-radius: 8px;
-    padding: 8px 13px;
+    padding: 8px 11px;
+    min-height: 36px;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -445,8 +575,8 @@
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(2, 6, 23, 0.85);
-    padding: 16px;
+    background: rgba(2, 6, 23, 0.9);
+    padding: 0;
     align-items: center;
     justify-content: center;
   }
@@ -454,36 +584,43 @@
   .modal-box {
     background: #ffffff;
     color: var(--ink);
-    border-radius: 14px;
-    max-width: 980px;
-    width: 100%;
-    max-height: 92vh;
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
     overflow: hidden;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    display: flex;
+    flex-direction: column;
   }
-  @media (max-width: 780px) {
-    .modal-box {
-      grid-template-columns: 1fr;
-      overflow-y: auto;
-    }
+  .modal-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    flex: 0 0 auto;
   }
+  .modal-desktop-top { display: none; }
   .modal-img-wrap {
     background: #0f172a;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 300px;
-    max-height: 88vh;
+    height: 44dvh;
+    max-height: 46dvh;
+    flex: 0 0 auto;
+    touch-action: pan-y;
   }
   .modal-img-wrap img {
     max-width: 100%;
-    max-height: 86vh;
+    max-height: 100%;
     object-fit: contain;
   }
   .modal-info {
-    padding: 18px;
+    padding: 14px;
     overflow-y: auto;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -497,8 +634,10 @@
   .close-btn {
     border: 1px solid var(--border);
     background: #f8fafc;
+    color: var(--ink);
     border-radius: 8px;
-    padding: 5px 10px;
+    padding: 7px 12px;
+    min-height: 36px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -508,16 +647,53 @@
     padding-left: 18px;
     font-size: 12px;
     color: #334155;
-    max-height: 180px;
+    max-height: 140px;
     overflow-y: auto;
   }
   .used-list a { color: #1d4ed8; text-decoration: none; }
   .used-list a:hover { text-decoration: underline; }
   .nav-row {
     display: flex;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 8px;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: #ffffff;
+    flex: 0 0 auto;
+  }
+  .nav-row .bar-btn { flex: 1; }
+  @media (min-width: 780px) {
+    .modal { padding: 16px; }
+    .modal-box {
+      max-width: 980px;
+      width: 100%;
+      height: auto;
+      max-height: 92vh;
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      grid-template-rows: 1fr auto;
+    }
+    .modal-mobile-bar { display: none; }
+    .modal-desktop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-img-wrap {
+      grid-row: 1 / 3;
+      height: auto;
+      min-height: 360px;
+      max-height: 92vh;
+    }
+    .modal-info {
+      padding: 18px;
+      max-height: 78vh;
+    }
+    .nav-row {
+      grid-column: 2;
+      padding: 10px 18px 16px;
+    }
   }
 </style>
 </head>
@@ -529,26 +705,37 @@
   </div>
 </header>
 
-<section class="backlog-bar">
+<details class="backlog-bar" id="backlogDetails">
   <div class="wrap">
-    <div class="backlog-title">Current 7 Video Ad Products (Existing Store Models vs. Open Pick)</div>
+    <summary class="backlog-summary">
+      <span id="backlogSummaryText">7 active video products (6 existing · 1 needs pick)</span>
+      <span class="backlog-chevron">&#9662;</span>
+    </summary>
     <div class="backlog-chips" id="backlogChips"></div>
   </div>
-</section>
+</details>
 
 <div class="controls">
   <div class="wrap">
-    <div class="tabs" id="orgTabs"></div>
-    <div class="filters">
-      <button class="fbtn active" data-filter="all">All</button>
-      <button class="fbtn" data-filter="portrait">Portrait (Face)</button>
-      <button class="fbtn" data-filter="neck_crop">Neck / Crop</button>
-      <button class="fbtn" data-filter="backlog">Existing Backlog Models</button>
-      <button class="fbtn" data-filter="reviewed">Reviewed</button>
-      <button class="fbtn" data-filter="has_include">Has Include</button>
-      <button class="fbtn" data-filter="has_exclude">Has Exclude</button>
-      <button class="fbtn" data-filter="unreviewed">Unreviewed</button>
-      <input class="search" id="searchInput" type="search" placeholder="Search ID, product title, handle..." />
+    <div class="nav-bar">
+      <div class="tabs" id="orgTabs"></div>
+      <button type="button" class="filters-toggle" id="filtersToggle">
+        <span class="filter-dot"></span>
+        <span>Filters</span>
+      </button>
+    </div>
+    <div class="filter-drawer" id="filterDrawer">
+      <div class="filters">
+        <button class="fbtn active" data-filter="all">All</button>
+        <button class="fbtn" data-filter="portrait">Portrait</button>
+        <button class="fbtn" data-filter="neck_crop">Neck Crop</button>
+        <button class="fbtn" data-filter="backlog">Backlog</button>
+        <button class="fbtn" data-filter="reviewed">Reviewed</button>
+        <button class="fbtn" data-filter="has_include">Has Include</button>
+        <button class="fbtn" data-filter="has_exclude">Has Exclude</button>
+        <button class="fbtn" data-filter="unreviewed">Unreviewed</button>
+        <input class="search" id="searchInput" type="search" placeholder="Search ID, title, handle..." />
+      </div>
     </div>
   </div>
 </div>
@@ -557,18 +744,23 @@
 
 <div class="bottom-bar">
   <div class="bottom-inner">
-    <div class="pick-summary" id="pickSummary">No models reviewed yet — mark <strong>Include</strong> or <strong>Exclude</strong> on any attribute.</div>
-    <button class="bar-btn primary" id="copyBtn" disabled>Copy Feedback</button>
-    <button class="bar-btn" id="exportBtn" disabled>Export JSON</button>
+    <div class="pick-summary" id="pickSummary">0 reviewed</div>
+    <button class="bar-btn primary" id="copyBtn" disabled>Copy</button>
+    <button class="bar-btn" id="shareBtn" style="display:none;" disabled>Share</button>
+    <button class="bar-btn" id="exportBtn" disabled>JSON</button>
     <button class="bar-btn" id="clearBtn" disabled>Clear</button>
   </div>
 </div>
 
 <div class="modal" id="modal">
   <div class="modal-box">
-    <div class="modal-img-wrap"><img id="mImg" alt="" /></div>
+    <div class="modal-mobile-bar">
+      <strong id="mIdMobile" style="font-family: ui-monospace, monospace; font-size: 15px;"></strong>
+      <button class="close-btn" id="mCloseMobile">Done</button>
+    </div>
+    <div class="modal-img-wrap" id="mSwipeArea"><img id="mImg" alt="" /></div>
     <div class="modal-info">
-      <div class="modal-top">
+      <div class="modal-desktop-top">
         <strong id="mId" style="font-family: ui-monospace, monospace; font-size: 16px;"></strong>
         <button class="close-btn" id="mClose">Close (Esc)</button>
       </div>
@@ -578,16 +770,16 @@
       <div>
         <a id="mLink" href="#" target="_blank" rel="noopener" style="font-size: 12.5px; color: #1d4ed8; font-weight: 600;">View Shopify Product Page &rarr;</a>
       </div>
+      <div id="mTraitsWrap"></div>
+      <div id="mNoteWrap"></div>
       <div>
         <div style="font-size: 12px; font-weight: 700; color: #334155;">Listings using this model photo:</div>
         <ul class="used-list" id="mUsed"></ul>
       </div>
-      <div id="mTraitsWrap"></div>
-      <div id="mNoteWrap"></div>
-      <div class="nav-row">
-        <button class="bar-btn" id="mPrev" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;">&larr; Prev</button>
-        <button class="bar-btn" id="mNext" style="margin-left:auto;background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;">Next &rarr;</button>
-      </div>
+    </div>
+    <div class="nav-row">
+      <button class="bar-btn" id="mPrev" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;">&larr; Prev</button>
+      <button class="bar-btn" id="mNext" style="background:#f1f5f9;color:#0f172a;border-color:#cbd5e1;">Next &rarr;</button>
     </div>
   </div>
 </div>
@@ -650,7 +842,7 @@ const modelLookup = Object.fromEntries(CATALOG.models.map(m => [m.id, m]));
 
 const d9NeutralCount = CATALOG.models.filter(m => orgLookup[m.org]?.is_d9_or_neutral).length;
 document.getElementById("subtitle").textContent =
-  `${CATALOG.stats.after_exact_dedup} unique storefront models (${d9NeutralCount} across D9 & Neutral; non-models and duplicate shoots removed). Mark Include or Exclude separately for Model, Background, Clothing, Pose, and Facial expression.`;
+  `${CATALOG.stats.after_exact_dedup} models (${d9NeutralCount} D9 + Neutral) · Rate Include / Exclude per trait`;
 
 function getRatings(id) {
   return state.ratings[id] || {};
@@ -724,6 +916,8 @@ function renderBacklog() {
       state.orgFilter = btn.dataset.org;
       state.subFilter = "all";
       document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      const bd = document.getElementById("backlogDetails");
+      if (bd) bd.open = false;
       renderAll();
     });
   });
@@ -941,9 +1135,14 @@ function updateBottomBar() {
   document.getElementById("copyBtn").disabled = !has;
   document.getElementById("exportBtn").disabled = !has;
   document.getElementById("clearBtn").disabled = !has;
+  const shareBtn = document.getElementById("shareBtn");
+  if (typeof navigator.share === "function") {
+    shareBtn.style.display = "inline-flex";
+    shareBtn.disabled = !has;
+  }
 
   if (!has) {
-    summaryEl.innerHTML = "No models reviewed yet — mark <strong>Include</strong> or <strong>Exclude</strong> on any attribute.";
+    summaryEl.innerHTML = "0 reviewed";
     return;
   }
   const byOrg = {};
@@ -952,7 +1151,27 @@ function updateBottomBar() {
     byOrg[org] = (byOrg[org] || 0) + 1;
   }
   const breakdown = Object.entries(byOrg).map(([o, c]) => `${o}: ${c}`).join(" · ");
-  summaryEl.innerHTML = `<strong>${reviewedIds.length} photo${reviewedIds.length === 1 ? "" : "s"} reviewed</strong> (${esc(breakdown)})`;
+  summaryEl.innerHTML = `<strong>${reviewedIds.length} reviewed</strong> · ${esc(breakdown)}`;
+}
+
+function buildExportRecords() {
+  return CATALOG.models
+    .filter(m => isReviewed(m.id))
+    .map(m => {
+      const r = getRatings(m.id);
+      const fullRatings = {};
+      for (const a of ATTRS) fullRatings[a.key] = r[a.key] || null;
+      return {
+        id: m.id,
+        org: m.org,
+        handle: m.handle,
+        title: m.title,
+        url: m.url,
+        drive_path: m.drive_path,
+        ratings: fullRatings,
+        note: (state.notes[m.id] || "").trim(),
+      };
+    });
 }
 
 function formatFeedbackText() {
@@ -986,30 +1205,31 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
     await navigator.clipboard.writeText(text);
     const btn = document.getElementById("copyBtn");
     btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = "Copy Feedback"), 1600);
+    setTimeout(() => (btn.textContent = "Copy"), 1600);
   } catch (e) {
     prompt("Copy your feedback:", text);
   }
 });
 
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  if (typeof navigator.share !== "function") return;
+  const jsonText = JSON.stringify(buildExportRecords(), null, 2);
+  try {
+    const file = new File([jsonText], "gratia-model-feedback.json", { type: "application/json" });
+    if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: "Gratia Pearl Model Feedback", files: [file] });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  try {
+    await navigator.share({ title: "Gratia Pearl Model Feedback", text: formatFeedbackText() });
+  } catch (e) {}
+});
+
 document.getElementById("exportBtn").addEventListener("click", () => {
-  const reviewed = CATALOG.models
-    .filter(m => isReviewed(m.id))
-    .map(m => {
-      const r = getRatings(m.id);
-      const fullRatings = {};
-      for (const a of ATTRS) fullRatings[a.key] = r[a.key] || null;
-      return {
-        id: m.id,
-        org: m.org,
-        handle: m.handle,
-        title: m.title,
-        url: m.url,
-        drive_path: m.drive_path,
-        ratings: fullRatings,
-        note: (state.notes[m.id] || "").trim(),
-      };
-    });
+  const reviewed = buildExportRecords();
   const blob = new Blob([JSON.stringify(reviewed, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1027,12 +1247,22 @@ document.getElementById("clearBtn").addEventListener("click", () => {
   if (modalId) refreshModalTraits();
 });
 
+function updateFilterToggleState() {
+  const toggleBtn = document.getElementById("filtersToggle");
+  if (!toggleBtn) return;
+  const active = state.subFilter !== "all" || !!state.query.trim();
+  toggleBtn.classList.toggle("has-active", active);
+}
+
 function jumpToModel(id) {
   state.orgFilter = "D9_NEUTRAL";
   state.subFilter = "all";
   state.query = "";
   document.getElementById("searchInput").value = "";
   document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+  updateFilterToggleState();
+  const bd = document.getElementById("backlogDetails");
+  if (bd) bd.open = false;
   renderAll();
   const card = document.getElementById("card-" + id);
   if (card) {
@@ -1059,6 +1289,9 @@ function openModal(id) {
   modalId = id;
   document.getElementById("mImg").src = m.url;
   document.getElementById("mId").textContent = m.id;
+  const posIdx = currentVisibleIds.indexOf(id);
+  document.getElementById("mIdMobile").textContent =
+    posIdx >= 0 ? `${m.id} (${posIdx + 1}/${currentVisibleIds.length})` : m.id;
   const meta = orgLookup[m.org] || { color: "#0f172a" };
   const orgEl = document.getElementById("mOrg");
   orgEl.textContent = m.org;
@@ -1093,9 +1326,28 @@ function stepModal(delta) {
 }
 
 document.getElementById("mClose").addEventListener("click", () => { modal.classList.remove("open"); modalId = null; });
+document.getElementById("mCloseMobile").addEventListener("click", () => { modal.classList.remove("open"); modalId = null; });
 document.getElementById("mPrev").addEventListener("click", () => stepModal(-1));
 document.getElementById("mNext").addEventListener("click", () => stepModal(1));
 modal.addEventListener("click", e => { if (e.target === modal) { modal.classList.remove("open"); modalId = null; } });
+
+let touchStartX = 0, touchStartY = 0;
+const swipeArea = document.getElementById("mSwipeArea");
+swipeArea.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }
+}, { passive: true });
+swipeArea.addEventListener("touchend", e => {
+  if (!modalId || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+    stepModal(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
 document.addEventListener("keydown", e => {
   if (!modal.classList.contains("open")) return;
   if (e.key === "Escape") { modal.classList.remove("open"); modalId = null; }
@@ -1103,22 +1355,29 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") stepModal(1);
 });
 
+document.getElementById("filtersToggle").addEventListener("click", () => {
+  document.getElementById("filterDrawer").classList.toggle("open");
+});
+
 document.querySelectorAll(".fbtn").forEach(btn => {
   btn.addEventListener("click", () => {
     state.subFilter = btn.dataset.filter;
     document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("active", b === btn));
+    updateFilterToggleState();
     renderGallery();
   });
 });
 
 document.getElementById("searchInput").addEventListener("input", e => {
   state.query = e.target.value;
+  updateFilterToggleState();
   renderGallery();
 });
 
 function renderAll() {
   renderBacklog();
   renderTabs();
+  updateFilterToggleState();
   renderGallery();
   updateBottomBar();
 }
