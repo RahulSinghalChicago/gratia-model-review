@@ -336,6 +336,8 @@
   .thumb-wrap {
     position: relative;
     aspect-ratio: 1 / 1;
+    width: 100%;
+    max-height: 52dvh;
     background: #f1f5f9;
     cursor: zoom-in;
     overflow: hidden;
@@ -392,7 +394,7 @@
     border-color: #93c5fd;
   }
   .card-body {
-    padding: 10px 11px 11px;
+    padding: 8px 10px 10px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -401,13 +403,11 @@
   .prod-title {
     font-size: 12.5px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--ink);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    white-space: nowrap;
     overflow: hidden;
-    min-height: 32px;
+    text-overflow: ellipsis;
   }
   .meta {
     font-size: 11px;
@@ -416,50 +416,38 @@
     justify-content: space-between;
     gap: 6px;
   }
-  .attr-list {
+  .trait-wrap {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-top: 4px;
-    padding-top: 8px;
+    margin-top: 2px;
+    padding-top: 6px;
     border-top: 1px solid #f1f5f9;
   }
-  .attr-row {
+  .trait-pills {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 40px;
+    flex-wrap: wrap;
+    gap: 6px;
   }
-  .attr-label {
-    font-size: 13.5px;
-    font-weight: 600;
+  .trait-pill {
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
     color: #334155;
-  }
-  .attr-btns {
-    display: inline-flex;
-    gap: 8px;
-  }
-  .tbtn {
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    color: #475569;
-    border-radius: 8px;
-    padding: 8px 12px;
-    min-height: 38px;
-    min-width: 76px;
+    border-radius: 999px;
+    padding: 6px 11px;
+    min-height: 36px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    line-height: 1.2;
+    line-height: 1.15;
+    user-select: none;
   }
-  .tbtn:hover { border-color: #94a3b8; }
-  .tbtn.inc.active {
+  .trait-pill.is-include {
     background: var(--pick);
     border-color: var(--pick);
     color: #ffffff;
   }
-  .tbtn.exc.active {
+  .trait-pill.is-exclude {
     background: var(--exc);
     border-color: var(--exc);
     color: #ffffff;
@@ -467,7 +455,6 @@
   .quick-row {
     display: flex;
     gap: 6px;
-    margin-top: 4px;
   }
   .qbtn {
     flex: 1;
@@ -475,10 +462,10 @@
     background: #f8fafc;
     color: #334155;
     border-radius: 8px;
-    padding: 7px 8px;
-    min-height: 36px;
+    padding: 6px 8px;
+    min-height: 34px;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
   .qbtn:hover { background: #f1f5f9; }
@@ -490,18 +477,14 @@
     border-radius: 8px;
     padding: 8px 10px;
     font-size: 16px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
   @media (min-width: 780px) {
-    .attr-list { gap: 4px; }
-    .attr-row { min-height: 32px; gap: 6px; }
-    .attr-label { font-size: 12px; }
-    .attr-btns { gap: 4px; }
-    .tbtn {
-      border-radius: 6px;
-      padding: 4px 9px;
+    .thumb-wrap { max-height: none; }
+    .trait-pills { gap: 5px; }
+    .trait-pill {
+      padding: 5px 10px;
       min-height: 30px;
-      min-width: 64px;
       font-size: 12px;
     }
     .qbtn {
@@ -607,8 +590,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 44dvh;
-    max-height: 46dvh;
+    height: 50dvh;
+    max-height: 52dvh;
     flex: 0 0 auto;
     touch-action: pan-y;
   }
@@ -618,12 +601,12 @@
     object-fit: contain;
   }
   .modal-info {
-    padding: 14px;
+    padding: 10px 14px;
     overflow-y: auto;
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .modal-top {
     display: flex;
@@ -842,7 +825,7 @@ const modelLookup = Object.fromEntries(CATALOG.models.map(m => [m.id, m]));
 
 const d9NeutralCount = CATALOG.models.filter(m => orgLookup[m.org]?.is_d9_or_neutral).length;
 document.getElementById("subtitle").textContent =
-  `${CATALOG.stats.after_exact_dedup} models (${d9NeutralCount} D9 + Neutral) · Rate Include / Exclude per trait`;
+  `${CATALOG.stats.after_exact_dedup} models (${d9NeutralCount} D9 + Neutral) · Tap trait: Green = Include, Red = Exclude, Gray = Neutral`;
 
 function getRatings(id) {
   return state.ratings[id] || {};
@@ -875,22 +858,18 @@ function renderTraitControlsHtml(id, isModal = false) {
   const r = getRatings(id);
   const rated = hasAnyRating(id);
   const scope = isModal ? "modal" : "card";
-  const rows = ATTRS.map(a => {
+  const pills = ATTRS.map(a => {
     const val = r[a.key] || "";
-    return `<div class="attr-row">
-      <span class="attr-label">${esc(a.label)}</span>
-      <span class="attr-btns">
-        <button type="button" class="tbtn inc ${val === "include" ? "active" : ""}" data-scope="${scope}" data-id="${esc(id)}" data-attr="${a.key}" data-val="include">Include</button>
-        <button type="button" class="tbtn exc ${val === "exclude" ? "active" : ""}" data-scope="${scope}" data-id="${esc(id)}" data-attr="${a.key}" data-val="exclude">Exclude</button>
-      </span>
-    </div>`;
+    const cls = val === "include" ? "is-include" : (val === "exclude" ? "is-exclude" : "");
+    const prefix = val === "include" ? "✓ " : (val === "exclude" ? "✕ " : "");
+    return `<button type="button" class="trait-pill ${cls}" data-scope="${scope}" data-id="${esc(id)}" data-attr="${a.key}">${prefix}${esc(a.label)}</button>`;
   }).join("");
   const quick = `<div class="quick-row">
-    <button type="button" class="qbtn inc" data-scope="${scope}" data-id="${esc(id)}" data-all="include">All Include</button>
-    <button type="button" class="qbtn exc" data-scope="${scope}" data-id="${esc(id)}" data-all="exclude">All Exclude</button>
+    <button type="button" class="qbtn inc" data-scope="${scope}" data-id="${esc(id)}" data-all="include">Include All</button>
+    <button type="button" class="qbtn exc" data-scope="${scope}" data-id="${esc(id)}" data-all="exclude">Exclude All</button>
     ${rated ? `<button type="button" class="qbtn" data-scope="${scope}" data-id="${esc(id)}" data-all="clear">Reset</button>` : ""}
   </div>`;
-  return `<div class="attr-list">${rows}${quick}</div>`;
+  return `<div class="trait-wrap"><div class="trait-pills">${pills}</div>${quick}</div>`;
 }
 
 function renderBacklog() {
@@ -989,7 +968,7 @@ let currentVisibleIds = [];
 
 function bindCardEvents(container) {
   container.querySelectorAll("[data-attr]").forEach(btn => {
-    btn.addEventListener("click", () => setTrait(btn.dataset.id, btn.dataset.attr, btn.dataset.val));
+    btn.addEventListener("click", () => cycleTrait(btn.dataset.id, btn.dataset.attr));
   });
   container.querySelectorAll("[data-all]").forEach(btn => {
     btn.addEventListener("click", () => setAllTraits(btn.dataset.id, btn.dataset.all));
@@ -1031,12 +1010,15 @@ function refreshCard(id) {
   bindCardEvents(card);
 }
 
-function setTrait(id, attr, val) {
+function cycleTrait(id, attr) {
   const cur = { ...(state.ratings[id] || {}) };
-  if (cur[attr] === val) {
-    delete cur[attr];
+  const prev = cur[attr] || "";
+  if (!prev) {
+    cur[attr] = "include";
+  } else if (prev === "include") {
+    cur[attr] = "exclude";
   } else {
-    cur[attr] = val;
+    delete cur[attr];
   }
   if (Object.keys(cur).length === 0) {
     delete state.ratings[id];
