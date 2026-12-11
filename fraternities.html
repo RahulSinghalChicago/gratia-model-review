@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Gratia Pearl — Fraternity Model Review (7 Audited / 14 Total)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --inc: #16a34a;
+    --inc-bg: #dcfce7;
+    --inc-ink: #166534;
+    --exc: #dc2626;
+    --exc-bg: #fee2e2;
+    --exc-ink: #991b1b;
+    --neu-bg: #f1f5f9;
+    --neu-ink: #334155;
+    --gold-bg: #fef3c7;
+    --gold-ink: #92400e;
+    --gold-bd: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 12px; }
+  @media (min-width: 780px) { .wrap { padding: 0 16px; } }
+
+  header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 11px 0;
+  }
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  h1 { margin: 0 0 2px; font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.35; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    background: #1e293b;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(248, 250, 252, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .view-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .vtab {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .vtab.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .reviewer-inp {
+    width: 125px;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .prog-pill {
+    font-size: 12px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: var(--ink);
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .act-btn {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .act-btn.primary {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  main { padding-top: 12px; }
+  .org-sec { margin-bottom: 24px; }
+  .org-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .org-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; }
+  .org-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  details.existing-ref {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    padding: 7px 10px;
+  }
+  details.existing-ref summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    user-select: none;
+  }
+  .ref-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-top: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ref-item {
+    flex: 0 0 auto;
+    width: 82px;
+    text-align: center;
+  }
+  .ref-item img {
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+    background: #f1f5f9;
+  }
+  .ref-id {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin-top: 3px;
+  }
+  .ref-note {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .card-top {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Put photo + trait buttons on screen together cleanly */
+  .media-stage {
+    display: grid;
+    grid-template-columns: 1fr 122px;
+    gap: 8px;
+    padding: 8px 8px 0;
+    align-items: stretch;
+  }
+  @media (max-width: 375px) {
+    .media-stage {
+      grid-template-columns: 1fr 110px;
+      gap: 6px;
+    }
+  }
+  .img-wrap {
+    position: relative;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 48dvh;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 48dvh;
+    object-fit: contain;
+    display: block;
+  }
+  .star-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .alt-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+  }
+
+  .trait-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: flex-start;
+  }
+  .tpill {
+    width: 100%;
+    min-height: 36px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    background: var(--neu-bg);
+    color: var(--neu-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    text-align: left;
+  }
+  .tpill .st {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .tpill.include {
+    background: var(--inc-bg);
+    color: var(--inc-ink);
+    border-color: var(--inc);
+  }
+  .tpill.exclude {
+    background: var(--exc-bg);
+    color: var(--exc-ink);
+    border-color: var(--exc);
+  }
+
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+  .pbtn {
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .pbtn.inc { color: var(--inc-ink); border-color: #86efac; background: #f0fdf4; }
+  .pbtn.exc { color: var(--exc-ink); border-color: #fca5a5; background: #fef2f2; }
+
+  .card-foot {
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .id-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .asset-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+  .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .badge.gold {
+    background: var(--gold-bg);
+    color: var(--gold-ink);
+    border-color: var(--gold-bd);
+  }
+  .note-inp {
+    width: 100%;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  /* Lightbox */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(2, 6, 23, 0.94);
+    display: none;
+    flex-direction: column;
+    color: #ffffff;
+  }
+  .lb.open { display: flex; }
+  .lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .lb-title { font-weight: 700; font-size: 14px; }
+  .lb-close {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lb-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 44px;
+  }
+  .lb-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 52px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .lb-prev { left: 6px; }
+  .lb-next { right: 6px; }
+  .lb-foot {
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div>
+      <h1>New Fraternity Models — Partner Review</h1>
+      <p class="sub">Tap traits to cycle Neutral &rarr; Include &rarr; Exclude &middot; Auto-saves on this device</p>
+    </div>
+    <nav class="nav-links">
+      <a href="selected.html">All Selected Assets</a>
+      <a href="results.html">Partner Results</a>
+    </nav>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="ctrl-row">
+      <div class="view-tabs">
+        <button class="vtab active" data-view="audited" type="button">Audited Winners (7)</button>
+        <button class="vtab" data-view="all" type="button">All Options (14)</button>
+      </div>
+      <span id="progPill" class="prog-pill">0 / 7 rated</span>
+    </div>
+    <div class="ctrl-row">
+      <input id="reviewerName" class="reviewer-inp" type="text" placeholder="Your name..." />
+      <div class="action-group">
+        <button id="shareBtn" class="act-btn" type="button">Share</button>
+        <button id="copyBtn" class="act-btn" type="button">Copy JSON</button>
+        <button id="exportBtn" class="act-btn primary" type="button">Export JSON</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="mainWrap"></main>
+
+<div id="lightbox" class="lb" aria-hidden="true">
+  <div class="lb-head">
+    <div id="lbTitle" class="lb-title"></div>
+    <button id="lbClose" class="lb-close" type="button">Close</button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous">&#8249;</button>
+    <img id="lbImg" src="" alt="" />
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="lb-foot" id="lbMeta"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DATA = {"orgs": ["Omega Psi Phi", "Phi Beta Sigma", "Iota Phi Theta", "Kappa Alpha Psi"], "trait_keys": ["model", "background", "clothing", "pose", "facial_expression"], "trait_labels": {"model": "Model", "background": "Background", "clothing": "Clothing", "pose": "Pose", "facial_expression": "Expression"}, "existing_by_org": {"Omega Psi Phi": [{"id": "OPP-01", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238331115.webp?v=1790455237", "title": "Omega Psi Phi Gold Dogtag with Chain", "note": ""}], "Phi Beta Sigma": [{"id": "PBS-02", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-shield-silver_lifestyle_0101_2026-10-27_aitern_53492160266475.webp?v=1793203279", "title": "Phi Beta Sigma Shield Silver Necklace", "note": "Sunglasses"}, {"id": "PBS-03", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-dogtag__lifestyle_0101-2026-10-09_aitern_52983076815083.webp?v=1791574971", "title": "Phi Beta Sigma Silver Dogtag with Chain", "note": ""}], "Iota Phi Theta": [{"id": "IPT-01", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-gold-dogtag__lifestyle_0101-2026-07-29_aitern_52798346002667.webp?v=1790786124", "title": "Iota Phi Theta Gold Dogtag with Chain", "note": ""}, {"id": "IPT-02", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-shield-gold_lifestyle_0101_2026-10-27_aitern_53492160364779.webp?v=1793202742", "title": "Iota Phi Theta Shield Gold Necklace", "note": ""}], "Kappa Alpha Psi": [{"id": "KAP-01", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/gemini_generated_image_kkdmivkkdmivkkdm_aitern_54529871413483.webp?v=1796241552", "title": "Diamond K Necklace", "note": ""}, {"id": "KAP-02", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-gold-dogtag-model_0101-2026-09-22_aitern_52741730074859.webp?v=1790286123", "title": "Kappa Alpha Psi Gold Dogtag with Chain", "note": ""}, {"id": "KAP-04", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-gold_lifestyle_0101_2026-10-27_aitern_53492158660843.webp?v=1793203362", "title": "Kappa Alpha Psi Shield Gold Necklace", "note": "Sunglasses"}, {"id": "KAP-05", "url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-silver_lifestyle_0101_2026-10-27_aitern_53492159054059.webp?v=1793202658", "title": "Kappa Alpha Psi Shield Silver Necklace", "note": "Hand over eye"}]}, "counts": {"audited": 7, "all": 14}, "items": [{"id": "OPP-GEN-01_v1", "base_id": "OPP-GEN-01", "variant": 1, "org": "Omega Psi Phi", "is_audited": true, "audit_score": 8.33, "audit_round": 4, "chain": "Gold", "img_url": "assets/generated_fraternity/OPP-GEN-01_v1.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 44 years old with deep dark-brown skin, strong cheekbones, a neatly trimmed salt-and-pepper beard, a low tapered fade haircut, warm composed half-smile, looking calmly toward the camera; a tailored deep royal-purple wool blazer worn open over a solid matte charcoal-black crewneck knit sweater leaving the upper chest clean and solid so a gold chain stands out clearly, no patterns, no logos, no text"}, {"id": "OPP-GEN-02_v1", "base_id": "OPP-GEN-02", "variant": 1, "org": "Omega Psi Phi", "is_audited": true, "audit_score": 7.33, "audit_round": 4, "chain": "Gold", "img_url": "assets/generated_fraternity/OPP-GEN-02_v1.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 29 years old with warm medium-brown skin, short neat two-strand twists with clean tapered sides, light trimmed mustache and neat goatee, relaxed approachable smile, facing the camera; a structured dark royal-purple overshirt jacket worn open over a clean heavyweight matte black crewneck t-shirt, no patterns, no logos, no text"}, {"id": "OPP-GEN-01_v2", "base_id": "OPP-GEN-01", "variant": 2, "org": "Omega Psi Phi", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Gold", "img_url": "assets/generated_fraternity/OPP-GEN-01_v2.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 44 years old with deep dark-brown skin, strong cheekbones, a neatly trimmed salt-and-pepper beard, a low tapered fade haircut, warm composed half-smile, looking calmly toward the camera; a tailored deep royal-purple wool blazer worn open over a solid matte charcoal-black crewneck knit sweater leaving the upper chest clean and solid so a gold chain stands out clearly, no patterns, no logos, no text"}, {"id": "OPP-GEN-02_v2", "base_id": "OPP-GEN-02", "variant": 2, "org": "Omega Psi Phi", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Gold", "img_url": "assets/generated_fraternity/OPP-GEN-02_v2.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 29 years old with warm medium-brown skin, short neat two-strand twists with clean tapered sides, light trimmed mustache and neat goatee, relaxed approachable smile, facing the camera; a structured dark royal-purple overshirt jacket worn open over a clean heavyweight matte black crewneck t-shirt, no patterns, no logos, no text"}, {"id": "PBS-GEN-01_v1", "base_id": "PBS-GEN-01", "variant": 1, "org": "Phi Beta Sigma", "is_audited": true, "audit_score": 7.83, "audit_round": 4, "chain": "Silver", "img_url": "assets/generated_fraternity/PBS-GEN-01_v1.jpg", "badges": ["Plain Silver Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 41 years old with rich dark-brown skin, a neatly sculpted full beard, crisp low 360 waves with a sharp taper, warm confident expression, facing the camera; a tailored light stone-white unstructured blazer worn open over a solid deep royal-blue heavyweight matte crewneck sweater leaving the upper chest clean and solid so a silver chain stands out sharply, no patterns, no logos, no text"}, {"id": "PBS-GEN-02_v1", "base_id": "PBS-GEN-02", "variant": 1, "org": "Phi Beta Sigma", "is_audited": true, "audit_score": 7.33, "audit_round": 5, "chain": "Silver", "img_url": "assets/generated_fraternity/PBS-GEN-02_v1.jpg", "badges": ["Plain Silver Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 30 years old with warm medium-brown skin, short defined natural curls on top with a clean fade, light neatly groomed stubble and mustache, easy natural smile, facing the camera; a crisp off-white heavyweight linen overshirt worn open over a clean solid deep royal-blue crewneck t-shirt, no patterns, no logos, no text"}, {"id": "PBS-GEN-01_v2", "base_id": "PBS-GEN-01", "variant": 2, "org": "Phi Beta Sigma", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Silver", "img_url": "assets/generated_fraternity/PBS-GEN-01_v2.jpg", "badges": ["Plain Silver Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 41 years old with rich dark-brown skin, a neatly sculpted full beard, crisp low 360 waves with a sharp taper, warm confident expression, facing the camera; a tailored light stone-white unstructured blazer worn open over a solid deep royal-blue heavyweight matte crewneck sweater leaving the upper chest clean and solid so a silver chain stands out sharply, no patterns, no logos, no text"}, {"id": "PBS-GEN-02_v2", "base_id": "PBS-GEN-02", "variant": 2, "org": "Phi Beta Sigma", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Silver", "img_url": "assets/generated_fraternity/PBS-GEN-02_v2.jpg", "badges": ["Plain Silver Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 30 years old with warm medium-brown skin, short defined natural curls on top with a clean fade, light neatly groomed stubble and mustache, easy natural smile, facing the camera; a crisp off-white heavyweight linen overshirt worn open over a clean solid deep royal-blue crewneck t-shirt, no patterns, no logos, no text"}, {"id": "IPT-GEN-01_v1", "base_id": "IPT-GEN-01", "variant": 1, "org": "Iota Phi Theta", "is_audited": true, "audit_score": 8.17, "audit_round": 4, "chain": "Gold", "img_url": "assets/generated_fraternity/IPT-GEN-01_v1.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 45 years old with rich warm brown skin, distinguished clean-shaven bald head with a neatly groomed full beard showing subtle touches of grey, poised warm smile, facing the camera; a tailored dark espresso-brown structured blazer worn open over a clean solid dark charcoal-brown crewneck fine-knit shirt with a subtle plain warm antique-gold pocket square, no patterns, no logos, no text"}, {"id": "IPT-GEN-02_v2", "base_id": "IPT-GEN-02", "variant": 2, "org": "Iota Phi Theta", "is_audited": true, "audit_score": 7.67, "audit_round": 5, "chain": "Gold", "img_url": "assets/generated_fraternity/IPT-GEN-02_v2.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 33 years old with deep dark-brown skin, short neat locs pulled slightly back off the forehead, neatly trimmed chin beard and mustache, relaxed confident gaze, facing the camera; a rich gilded-camel suede overshirt worn open over a clean solid deep chocolate-brown heavyweight crewneck t-shirt, no patterns, no logos, no text"}, {"id": "IPT-GEN-01_v2", "base_id": "IPT-GEN-01", "variant": 2, "org": "Iota Phi Theta", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Gold", "img_url": "assets/generated_fraternity/IPT-GEN-01_v2.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 45 years old with rich warm brown skin, distinguished clean-shaven bald head with a neatly groomed full beard showing subtle touches of grey, poised warm smile, facing the camera; a tailored dark espresso-brown structured blazer worn open over a clean solid dark charcoal-brown crewneck fine-knit shirt with a subtle plain warm antique-gold pocket square, no patterns, no logos, no text"}, {"id": "IPT-GEN-02_v1", "base_id": "IPT-GEN-02", "variant": 1, "org": "Iota Phi Theta", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Gold", "img_url": "assets/generated_fraternity/IPT-GEN-02_v1.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 33 years old with deep dark-brown skin, short neat locs pulled slightly back off the forehead, neatly trimmed chin beard and mustache, relaxed confident gaze, facing the camera; a rich gilded-camel suede overshirt worn open over a clean solid deep chocolate-brown heavyweight crewneck t-shirt, no patterns, no logos, no text"}, {"id": "KAP-GEN-01_v1", "base_id": "KAP-GEN-01", "variant": 1, "org": "Kappa Alpha Psi", "is_audited": true, "audit_score": 8.0, "audit_round": 3, "chain": "Gold", "img_url": "assets/generated_fraternity/KAP-GEN-01_v1.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 43 years old with warm medium-dark brown skin, close-cropped neat hairline with a sharp lineup, neatly trimmed short beard and mustache, warm charismatic smile, facing the camera; a tailored solid cream off-white structured blazer worn open over a rich dark crimson matte crewneck fine-knit top leaving the upper chest clean so gold jewelry stands out clearly, no patterns, no logos, no text"}, {"id": "KAP-GEN-01_v2", "base_id": "KAP-GEN-01", "variant": 2, "org": "Kappa Alpha Psi", "is_audited": false, "audit_score": null, "audit_round": null, "chain": "Gold", "img_url": "assets/generated_fraternity/KAP-GEN-01_v2.jpg", "badges": ["Plain Gold Chain", "No Pendant", "3584×4800"], "caption": "an African-American man about 43 years old with warm medium-dark brown skin, close-cropped neat hairline with a sharp lineup, neatly trimmed short beard and mustache, warm charismatic smile, facing the camera; a tailored solid cream off-white structured blazer worn open over a rich dark crimson matte crewneck fine-knit top leaving the upper chest clean so gold jewelry stands out clearly, no patterns, no logos, no text"}]};
+const STORAGE_KEY = "gratia_fraternity_model_review_v1";
+
+let viewMode = "audited";
+let store = loadStore();
+let visibleItems = [];
+let lbIdx = -1;
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      reviewer: parsed.reviewer || "",
+      entries: parsed.entries || {},
+    };
+  } catch (_) {
+    return { reviewer: "", entries: {} };
+  }
+}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch (_) {}
+}
+
+function getEntry(id) {
+  return store.entries[id] || {
+    ratings: { model: null, background: null, clothing: null, pose: null, facial_expression: null },
+    note: "",
+  };
+}
+
+function isRated(entry) {
+  if (!entry) return false;
+  if (entry.note && entry.note.trim()) return true;
+  return DATA.trait_keys.some((k) => entry.ratings[k] === "include" || entry.ratings[k] === "exclude");
+}
+
+function cycleTrait(id, trait) {
+  const entry = structuredClone(getEntry(id));
+  const cur = entry.ratings[trait];
+  entry.ratings[trait] = cur === null ? "include" : cur === "include" ? "exclude" : null;
+  if (isRated(entry)) {
+    store.entries[id] = entry;
+  } else {
+    delete store.entries[id];
+  }
+  saveStore();
+  render();
+}
+
+function applyPreset(id, value) {
+  const entry = structuredClone(getEntry(id));
+  DATA.trait_keys.forEach((k) => {
+    entry.ratings[k] = value;
+  });
+  if (isRated(entry)) {
+    store.entries[id] = entry;
+  } else {
+    delete store.entries[id];
+  }
+  saveStore();
+  render();
+}
+
+function setNote(id, note) {
+  const entry = structuredClone(getEntry(id));
+  entry.note = note;
+  if (isRated(entry)) {
+    store.entries[id] = entry;
+  } else {
+    delete store.entries[id];
+  }
+  saveStore();
+  updateProgress();
+}
+
+function escHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function thumbShopify(url) {
+  if (!url) return "";
+  return url.includes("?") ? `${url}&width=360` : `${url}?width=360`;
+}
+
+function updateProgress() {
+  const list = viewMode === "audited" ? DATA.items.filter((x) => x.is_audited) : DATA.items;
+  const ratedCount = list.filter((x) => isRated(store.entries[x.id])).length;
+  document.getElementById("progPill").textContent = `${ratedCount} / ${list.length} rated`;
+}
+
+function render() {
+  visibleItems = viewMode === "audited" ? DATA.items.filter((x) => x.is_audited) : DATA.items;
+  updateProgress();
+
+  const main = document.getElementById("mainWrap");
+  let flatIdx = 0;
+
+  const html = DATA.orgs.map((org) => {
+    const list = visibleItems.filter((x) => x.org === org);
+    if (!list.length) return "";
+    const existing = DATA.existing_by_org[org] || [];
+    const refHtml = existing.length ? `
+      <details class="existing-ref">
+        <summary>Existing approved full-face ${escHtml(org)} models (${existing.length}) &mdash; tap to compare</summary>
+        <div class="ref-strip">
+          ${existing.map((r) => `
+            <div class="ref-item">
+              <img src="${escHtml(thumbShopify(r.url))}" alt="${escHtml(r.id)}" loading="lazy" />
+              <span class="ref-id">${escHtml(r.id)}</span>
+              ${r.note ? `<span class="ref-note">${escHtml(r.note)}</span>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </details>
+    ` : "";
+
+    const cardsHtml = list.map((item) => {
+      const idx = flatIdx++;
+      const entry = getEntry(item.id);
+      const topBadge = item.is_audited
+        ? `<span class="star-badge">&#9733; Audited (${item.audit_score.toFixed(2)}/10)</span>`
+        : `<span class="alt-badge">Alternate</span>`;
+
+      const pillsHtml = DATA.trait_keys.map((k) => {
+        const val = entry.ratings[k];
+        const cls = val === "include" ? "include" : val === "exclude" ? "exclude" : "";
+        const st = val === "include" ? "INC" : val === "exclude" ? "EXC" : "&mdash;";
+        return `
+          <button class="tpill ${cls}" data-id="${escHtml(item.id)}" data-trait="${k}" type="button">
+            <span>${escHtml(DATA.trait_labels[k])}</span>
+            <span class="st">${st}</span>
+          </button>`;
+      }).join("");
+
+      const badgesHtml = [
+        item.is_audited ? `<span class="badge gold">Opus 5.5 R${item.audit_round}</span>` : "",
+        ...item.badges.map((b) => `<span class="badge">${escHtml(b)}</span>`),
+      ].filter(Boolean).join("");
+
+      return `
+        <article class="card">
+          <div class="media-stage">
+            <div class="img-wrap" data-lb-idx="${idx}">
+              <img src="${escHtml(item.img_url)}" alt="${escHtml(item.id)}" loading="lazy" />
+              ${topBadge}
+            </div>
+            <div class="trait-col">
+              ${pillsHtml}
+              <div class="preset-row">
+                <button class="pbtn inc" data-preset="${escHtml(item.id)}:include" type="button">Inc All</button>
+                <button class="pbtn exc" data-preset="${escHtml(item.id)}:exclude" type="button">Exc All</button>
+                <button class="pbtn" data-preset="${escHtml(item.id)}:null" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <div class="id-row">
+              <span class="asset-id">${escHtml(item.id)}</span>
+              <div class="badges">${badgesHtml}</div>
+            </div>
+            <input class="note-inp" data-note-id="${escHtml(item.id)}" type="text" placeholder="Optional note (e.g. outfit, hair, background)..." value="${escHtml(entry.note)}" />
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <section class="org-sec">
+        <div class="org-head">
+          <h2>${escHtml(org)}</h2>
+          <span class="org-meta">${list.length} option${list.length === 1 ? "" : "s"}</span>
+        </div>
+        ${refHtml}
+        <div class="grid">${cardsHtml}</div>
+      </section>`;
+  }).join("");
+
+  main.innerHTML = html;
+
+  main.querySelectorAll("[data-trait]").forEach((btn) => {
+    btn.addEventListener("click", () => cycleTrait(btn.dataset.id, btn.dataset.trait));
+  });
+  main.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [id, rawVal] = btn.dataset.preset.split(":");
+      applyPreset(id, rawVal === "null" ? null : rawVal);
+    });
+  });
+  main.querySelectorAll("[data-note-id]").forEach((inp) => {
+    inp.addEventListener("input", () => setNote(inp.dataset.noteId, inp.value));
+  });
+  main.querySelectorAll(".img-wrap").forEach((el) => {
+    el.addEventListener("click", () => openLightbox(Number(el.dataset.lbIdx)));
+  });
+}
+
+function openLightbox(idx) {
+  if (idx < 0 || idx >= visibleItems.length) return;
+  lbIdx = idx;
+  const item = visibleItems[idx];
+  document.getElementById("lbTitle").textContent = `${item.id} — ${item.org} (${idx + 1}/${visibleItems.length})`;
+  document.getElementById("lbImg").src = item.img_url;
+  document.getElementById("lbMeta").textContent = item.caption;
+  const lb = document.getElementById("lightbox");
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  lbIdx = -1;
+}
+
+function buildExportJson() {
+  const reviewer = store.reviewer.trim();
+  const out = [];
+  DATA.items.forEach((item) => {
+    const entry = store.entries[item.id];
+    if (!isRated(entry)) return;
+    const row = {
+      id: item.id,
+      org: item.org,
+      ratings: entry.ratings,
+      note: entry.note || "",
+    };
+    if (reviewer) row.reviewer = reviewer;
+    out.push(row);
+  });
+  return JSON.stringify(out, null, 2);
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+document.querySelectorAll(".vtab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".vtab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    viewMode = btn.dataset.view;
+    render();
+  });
+});
+
+const reviewerInp = document.getElementById("reviewerName");
+reviewerInp.value = store.reviewer || "";
+reviewerInp.addEventListener("input", () => {
+  store.reviewer = reviewerInp.value;
+  saveStore();
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildExportJson());
+    showToast("Copied JSON feedback");
+  } catch (_) {
+    showToast("Copy blocked — use Export JSON");
+  }
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([buildExportJson()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gratia-fraternity-feedback.json";
+  a.click();
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const text = buildExportJson();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Gratia Fraternity Model Feedback", text });
+      return;
+    } catch (_) {}
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Copied JSON feedback");
+  } catch (_) {
+    showToast("Use Export JSON");
+  }
+});
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => {
+  if (lbIdx > 0) openLightbox(lbIdx - 1);
+});
+document.getElementById("lbNext").addEventListener("click", () => {
+  if (lbIdx < visibleItems.length - 1) openLightbox(lbIdx + 1);
+});
+document.addEventListener("keydown", (e) => {
+  if (lbIdx < 0) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft" && lbIdx > 0) openLightbox(lbIdx - 1);
+  if (e.key === "ArrowRight" && lbIdx < visibleItems.length - 1) openLightbox(lbIdx + 1);
+});
+
+let touchX = null;
+document.getElementById("lbStage").addEventListener("touchstart", (e) => {
+  touchX = e.changedTouches[0].clientX;
+}, { passive: true });
+document.getElementById("lbStage").addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (dx > 50 && lbIdx > 0) openLightbox(lbIdx - 1);
+  if (dx < -50 && lbIdx < visibleItems.length - 1) openLightbox(lbIdx + 1);
+});
+
+render();
+</script>
+</body>
+</html>
