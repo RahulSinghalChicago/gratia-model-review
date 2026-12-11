@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Gratia Pearl — Selected Assets &amp; New Fraternity Renders (129)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --keep: #16a34a;
+    --keep-bg: #dcfce7;
+    --keep-ink: #166534;
+    --drop: #dc2626;
+    --drop-bg: #fee2e2;
+    --drop-ink: #991b1b;
+    --ai-bg: #eef2ff;
+    --ai-ink: #3730a3;
+    --ai-bd: #c7d2fe;
+    --gold-bg: #fef3c7;
+    --gold-ink: #92400e;
+    --gold-bd: #fcd34d;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  button { touch-action: manipulation; font-family: inherit; }
+  a { color: inherit; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 0 12px; }
+  @media (min-width: 780px) { .wrap { padding: 0 16px; } }
+
+  header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 12px 0;
+  }
+  .head-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h1 { margin: 0 0 3px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.4; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    background: #1e293b;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .nav-links a:hover { background: #334155; }
+
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(248, 250, 252, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .search-input {
+    flex: 1 1 200px;
+    min-width: 0;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .count-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #e2e8f0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .action-btn {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .action-btn.primary {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  .chip-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .chip-scroll:last-child { margin-bottom: 0; }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+  .fchip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fchip.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .ochip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: #334155;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .ochip.active {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #94a3b8;
+  }
+
+  main { padding-top: 14px; }
+  .org-sec { margin-bottom: 28px; scroll-margin-top: 138px; }
+  .org-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+  }
+  .org-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+  .org-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .cast-note {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .card.state-keep { border-color: #86efac; box-shadow: 0 0 0 1px #86efac; }
+  .card.state-drop { opacity: 0.62; border-color: #fca5a5; }
+
+  .img-wrap {
+    position: relative;
+    background: #f1f5f9;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 52dvh;
+    min-height: 220px;
+    overflow: hidden;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 52dvh;
+    object-fit: contain;
+    display: block;
+  }
+  .badge-top-left {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+  }
+  .badge-top-left.ai {
+    background: rgba(55, 48, 163, 0.92);
+    color: #ffffff;
+  }
+  .badge-top-right {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #ffffff;
+  }
+
+  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .id-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .asset-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .info-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .pill.src-drive { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+  .pill.src-ai { background: var(--ai-bg); color: var(--ai-ink); border-color: var(--ai-bd); }
+  .pill.warn { background: var(--gold-bg); color: var(--gold-ink); border-color: var(--gold-bd); }
+  .pill.trait-ref { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .pill.inc { background: var(--keep-bg); color: var(--keep-ink); border-color: #86efac; }
+  .pill.exc { background: var(--drop-bg); color: var(--drop-ink); border-color: #fca5a5; }
+  .pill.neu { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+
+  .caption {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .traits-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .review-row {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .state-btn {
+    flex: 0 0 auto;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .state-btn.keep { background: var(--keep-bg); color: var(--keep-ink); border-color: var(--keep); }
+  .state-btn.drop { background: var(--drop-bg); color: var(--drop-ink); border-color: var(--drop); }
+  .note-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Lightbox */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(2, 6, 23, 0.94);
+    display: none;
+    flex-direction: column;
+    color: #ffffff;
+  }
+  .lb.open { display: flex; }
+  .lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .lb-title { font-weight: 700; font-size: 14px; }
+  .lb-close {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lb-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 48px;
+  }
+  .lb-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 54px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+  .lb-foot {
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12.5px;
+    color: #cbd5e1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-top">
+    <div>
+      <h1>Selected Assets Review (129)</h1>
+      <p class="sub">103 partner-approved storefront models &middot; 14 new fraternity renders (Gemini 3 Pro Image, 3:4 4K) &middot; 12 trait-only refs</p>
+    </div>
+    <nav class="nav-links">
+      <a href="results.html">Partner Results</a>
+      <a href="index.html">Full Catalog Rating</a>
+    </nav>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="top-bar">
+      <input id="searchBox" class="search-input" type="search" placeholder="Search ID, org, or product..." />
+      <span id="visibleCount" class="count-pill">129 shown</span>
+      <div class="btn-row">
+        <button id="shareBtn" class="action-btn" type="button">Share</button>
+        <button id="copyBtn" class="action-btn" type="button">Copy JSON</button>
+        <button id="exportBtn" class="action-btn primary" type="button">Export JSON</button>
+      </div>
+    </div>
+    <div id="filterBar" class="chip-scroll">
+      <button class="fchip active" data-filter="all">All Selected (129)</button>
+      <button class="fchip" data-filter="storefront">Storefront Models (103)</button>
+      <button class="fchip" data-filter="generated">New Fraternity Renders (14)</button>
+      <button class="fchip" data-filter="trait_ref">Trait Refs Only (12)</button>
+      <button class="fchip" data-filter="full_face">Full-Face Only (101)</button>
+      <button class="fchip" data-filter="all5">All 5 Traits Included (34)</button>
+      <button class="fchip" data-filter="needs_cleanup">Needs Cleanup (28)</button>
+    </div>
+    <div id="orgBar" class="chip-scroll"></div>
+  </div>
+</div>
+
+<main class="wrap" id="mainWrap"></main>
+
+<div id="lightbox" class="lb" aria-hidden="true">
+  <div class="lb-head">
+    <div id="lbTitle" class="lb-title"></div>
+    <button id="lbClose" class="lb-close" type="button">Close</button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous">&#8249;</button>
+    <img id="lbImg" src="" alt="" />
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="lb-foot">
+    <div id="lbMeta"></div>
+    <div id="lbActions" style="display:flex;gap:8px;"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DATA = {"orgs": ["AKA", "DST", "SGRho", "ZPhiB", "Alpha Phi Alpha", "Kappa Alpha Psi", "Omega Psi Phi", "Phi Beta Sigma", "Iota Phi Theta", "General / Neutral", "The Links", "Jack and Jill", "Order of the Eastern Star", "HBCU"], "casting_notes": {"The Links": "Casting rule: can reuse older/mature approved women from the D9 sororities (e.g., AKA-23, AKA-22, AKA-24, DST-02, DST-14, SGR-13, SGR-14, ZPB-07).", "Jack and Jill": "Casting rule: can borrow from any approved female models (D9 sororities or General / Neutral).", "Order of the Eastern Star": "Casting rule: can borrow from General / Neutral female models (7 approved)."}, "trait_labels": {"model": "Model", "background": "Background", "clothing": "Clothing", "pose": "Pose", "facial_expression": "Expression"}, "counts": {"total": 129, "storefront": 103, "generated": 14, "trait_ref": 12, "full_face": 101, "all5": 34, "needs_cleanup": 28}, "items": [{"id": "AKA-02", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA 10 Ivy Malachite Necklace 24K Gold Plated", "handle": "aka-10-ivy-malachite-necklace-24k-gold-plated", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-10-ivy-malachite-necklace-gold_lifestyle_0101-2026-07-29_aitern_52798345871595.webp?v=1790786954", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-10-ivy-malachite-necklace-gold_lifestyle_0101-2026-07-29_aitern_52798345871595.webp?v=1790786954", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-10-ivy-malachite-necklace-gold_lifestyle_0101-2026-07-29_aitern_52798345871595.webp?v=1790786954", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model"], "excluded_traits": [], "caption": "AKA 10 Ivy Malachite Necklace 24K Gold Plated"}, {"id": "AKA-03", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA 18k Gold on Sterling Lavaliere Pendant (Chain Sold Separately)", "handle": "aka-18k-gold-on-sterling-lavaliere-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-vermeil-lavaliere-gold_lifestyle_0101-2026-07-23_aitern_52748418777323.webp?v=1790361356", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-vermeil-lavaliere-gold_lifestyle_0101-2026-07-23_aitern_52748418777323.webp?v=1790361356", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-vermeil-lavaliere-gold_lifestyle_0101-2026-07-23_aitern_52748418777323.webp?v=1790361356", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA 18k Gold on Sterling Lavaliere Pendant (Chain Sold Separately)"}, {"id": "AKA-04", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA 2025 Leadership Conference Pin", "handle": "aka-2025-leadership-conference-pin", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-2025-leadership-brooch-lifestyle_bgx_0101-2026-11-04_aitern_53691732558059.webp?v=1793898621", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-2025-leadership-brooch-lifestyle_bgx_0101-2026-11-04_aitern_53691732558059.webp?v=1793898621", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-2025-leadership-brooch-lifestyle_bgx_0101-2026-11-04_aitern_53691732558059.webp?v=1793898621", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "facial_expression"], "excluded_traits": [], "caption": "AKA 2025 Leadership Conference Pin"}, {"id": "AKA-08", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Green Brooch", "handle": "aka-green-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-green-brooch_lifestyle_0101-2026-11-04_aitern_53691732492523.webp?v=1793898844", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-green-brooch_lifestyle_0101-2026-11-04_aitern_53691732492523.webp?v=1793898844", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-green-brooch_lifestyle_0101-2026-11-04_aitern_53691732492523.webp?v=1793898844", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": [], "caption": "AKA Green Brooch"}, {"id": "AKA-09", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Green Ivy Elite – Sterling Silver Pendant (Chain Sold Separately)", "handle": "aka-green-ivy-elite-sterling-silver-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-green-ivy-elite-pendant_lifestyle_0101-2026-07-23_aitern_52758238462187.webp?v=1790452855", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-green-ivy-elite-pendant_lifestyle_0101-2026-07-23_aitern_52758238462187.webp?v=1790452855", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-green-ivy-elite-pendant_lifestyle_0101-2026-07-23_aitern_52758238462187.webp?v=1790452855", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA Green Ivy Elite – Sterling Silver Pendant (Chain Sold Separately)"}, {"id": "AKA-11", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Ivy Halo 18k Gold on Sterling Pendant (Chain Sold Separately)", "handle": "aka-ivy-halo-18k-gold-on-sterling-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-halo-gold-pendant-lifestyle-white_bgx_0101-2026-09-14_aitern_51902948212971.webp?v=1790012535", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-halo-gold-pendant-lifestyle-white_bgx_0101-2026-09-14_aitern_51902948212971.webp?v=1790012535", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-halo-gold-pendant-lifestyle-white_bgx_0101-2026-09-14_aitern_51902948212971.webp?v=1790012535", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA Ivy Halo 18k Gold on Sterling Pendant (Chain Sold Separately)"}, {"id": "AKA-12", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Ivy Halo Sterling Silver Pendant (Chain Sold Separately)", "handle": "aka-ivy-halo-sterling-silver-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-halo-sterling-silver-pendant-lifestyle-white_bgx_0101-2026-09_aitern_51903460835563.webp?v=1790016889", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-halo-sterling-silver-pendant-lifestyle-white_bgx_0101-2026-09_aitern_51903460835563.webp?v=1790016889", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-halo-sterling-silver-pendant-lifestyle-white_bgx_0101-2026-09_aitern_51903460835563.webp?v=1790016889", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background"], "caption": "AKA Ivy Halo Sterling Silver Pendant (Chain Sold Separately)"}, {"id": "AKA-13", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Ivy Infinity Sterling Silver Necklace", "handle": "aka-ivy-infinity-sterling-silver-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-ivy-infinity-vermeil_lifestyle_0101-2026-07-23_aitern_52758238626027.webp?v=1790454913", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-ivy-infinity-vermeil_lifestyle_0101-2026-07-23_aitern_52758238626027.webp?v=1790454913", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-ivy-infinity-vermeil_lifestyle_0101-2026-07-23_aitern_52758238626027.webp?v=1790454913", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background", "clothing", "pose", "facial_expression"], "caption": "AKA Ivy Infinity Sterling Silver Necklace"}, {"id": "AKA-14", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Life Member Pendant Sterling Silver (Chain Sold Separately)", "handle": "aka-life-member-pendant-sterling-silver", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-life-member-pendant_lifestyle_0101-2026-07-29_aitern_52798346035435.webp?v=1790788831", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-life-member-pendant_lifestyle_0101-2026-07-29_aitern_52798346035435.webp?v=1790788831", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-life-member-pendant_lifestyle_0101-2026-07-29_aitern_52798346035435.webp?v=1790788831", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "facial_expression"], "excluded_traits": [], "caption": "AKA Life Member Pendant Sterling Silver (Chain Sold Separately)"}, {"id": "AKA-15", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Malachite Ivy Necklace 24K Gold Plated", "handle": "aka-malachite-ivy-necklace-24k-gold-plated", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-malachite-ivy-set-gold_lifestyle_0101-2026-07-23_aitern_52748419039467.webp?v=1790361790", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-malachite-ivy-set-gold_lifestyle_0101-2026-07-23_aitern_52748419039467.webp?v=1790361790", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-malachite-ivy-set-gold_lifestyle_0101-2026-07-23_aitern_52748419039467.webp?v=1790361790", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA Malachite Ivy Necklace 24K Gold Plated"}, {"id": "AKA-16", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Pavé Script Necklace", "handle": "aka-necklace-with-chain-brass-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-brass-pendant_lifestyle_0101-2026-07-23_aitern_52748419137771.webp?v=1790361180", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-brass-pendant_lifestyle_0101-2026-07-23_aitern_52748419137771.webp?v=1790361180", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-brass-pendant_lifestyle_0101-2026-07-23_aitern_52748419137771.webp?v=1790361180", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "AKA Pavé Script Necklace"}, {"id": "AKA-17", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Radiant Ivy Pavé Gold Necklace", "handle": "aka-radiant-ivy-pave-gold-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-radiant-ivy-pave-gold_lifestyle_0101-2026-07-25_aitern_52758238167275.webp?v=1790455213", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-radiant-ivy-pave-gold_lifestyle_0101-2026-07-25_aitern_52758238167275.webp?v=1790455213", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-radiant-ivy-pave-gold_lifestyle_0101-2026-07-25_aitern_52758238167275.webp?v=1790455213", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model"], "excluded_traits": [], "caption": "AKA Radiant Ivy Pavé Gold Necklace"}, {"id": "AKA-20", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Signature Medallion Gold Pendant (Chain Sold Separately)", "handle": "aka-signature-medallion-gold-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-signature-medallion-gold_lifestyle_0101-2026-07-25_aitern_52758238265579.webp?v=1790456579", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-signature-medallion-gold_lifestyle_0101-2026-07-25_aitern_52758238265579.webp?v=1790456579", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-signature-medallion-gold_lifestyle_0101-2026-07-25_aitern_52758238265579.webp?v=1790456579", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "AKA Signature Medallion Gold Pendant (Chain Sold Separately)"}, {"id": "AKA-22", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Silver Star Necklace with Chain", "handle": "aka-silver-star-necklace-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-silver-star-necklace_lifestyle_0101-2026-07-29_aitern_52798346428651.webp?v=1790786408", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-silver-star-necklace_lifestyle_0101-2026-07-29_aitern_52798346428651.webp?v=1790786408", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-silver-star-necklace_lifestyle_0101-2026-07-29_aitern_52798346428651.webp?v=1790786408", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "background", "clothing"], "excluded_traits": ["facial_expression"], "caption": "AKA Silver Star Necklace with Chain"}, {"id": "AKA-23", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Silver Star Statement Pendant (Chain Sold Separately)", "handle": "aka-silver-star-sterling-silver-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-star-statement-pendant_lifestyle_0101-2026-07-23_aitern_52758238396651.webp?v=1790455059", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-star-statement-pendant_lifestyle_0101-2026-07-23_aitern_52758238396651.webp?v=1790455059", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-star-statement-pendant_lifestyle_0101-2026-07-23_aitern_52758238396651.webp?v=1790455059", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA Silver Star Statement Pendant (Chain Sold Separately)"}, {"id": "AKA-24", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Silver Star Sterling Silver Pendant (Chain Sold Separately)", "handle": "aka-silver-star-sterling-silver-pendant-chain-sold-separately-1", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-silver-star-necklace_lifestyle_0101-2026-10-14_aitern_53126681297131.webp?v=1792077970", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-silver-star-necklace_lifestyle_0101-2026-10-14_aitern_53126681297131.webp?v=1792077970", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-silver-star-necklace_lifestyle_0101-2026-10-14_aitern_53126681297131.webp?v=1792077970", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["facial_expression"], "caption": "AKA Silver Star Sterling Silver Pendant (Chain Sold Separately)"}, {"id": "AKA-26", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Sterling Silver Lavaliere Pendant (Chain Sold Separately)", "handle": "aka-sterling-silver-lavalier-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-vermeil-lavaliere-ss_lifestyle_0101-2026-07-23_aitern_52748418711787.webp?v=1790361419", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-vermeil-lavaliere-ss_lifestyle_0101-2026-07-23_aitern_52748418711787.webp?v=1790361419", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-vermeil-lavaliere-ss_lifestyle_0101-2026-07-23_aitern_52748418711787.webp?v=1790361419", "source": "drive", "source_badge": "1023×1023 Drive Master", "width": 1023, "height": 1023, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA Sterling Silver Lavaliere Pendant (Chain Sold Separately)"}, {"id": "AKA-27", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "Ivy Sterling Silver Earrings", "handle": "ivy-sterling-silver-earrings", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-sterling-silver_lifestyle_0101-2026-07-25_1.webp?v=1794516150", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-sterling-silver_lifestyle_0101-2026-07-25_1.webp?v=1794516150", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ivy-sterling-silver_lifestyle_0101-2026-07-25_1.webp?v=1794516150", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model"], "excluded_traits": [], "caption": "Ivy Sterling Silver Earrings"}, {"id": "AKA-29", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "Sunburst AKA Shield Pink and Green Pendant Sterling Silver (Chain Sold Separately)", "handle": "sunburst-aka-shield-pink-and-green-pendant-sterling-silver", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-sunburst-shield-pink-green_lifestyle_0101-2026-07-23_aitern_52771439280363.webp?v=1790616356", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-sunburst-shield-pink-green_lifestyle_0101-2026-07-23_aitern_52771439280363.webp?v=1790616356", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-sunburst-shield-pink-green_lifestyle_0101-2026-07-23_aitern_52771439280363.webp?v=1790616356", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Sunburst AKA Shield Pink and Green Pendant Sterling Silver (Chain Sold Separately)"}, {"id": "AKA-30", "org": "AKA", "kind": "storefront", "bucket": "models", "title": "AKA Pavé 1908 Script Necklace", "handle": "aka-1908-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-1908-brass-pendant_lifestyle_0101-2026-07-23_aitern_52748419006699.webp?v=1790361306", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-1908-brass-pendant_lifestyle_0101-2026-07-23_aitern_52748419006699.webp?v=1790361306", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-1908-brass-pendant_lifestyle_0101-2026-07-23_aitern_52748419006699.webp?v=1790361306", "source": "shopify", "source_badge": "Shopify PNG (1278×1230)", "width": 1278, "height": 1230, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing"], "excluded_traits": ["background"], "caption": "AKA Pavé 1908 Script Necklace"}, {"id": "AKA-07", "org": "AKA", "kind": "trait_ref", "bucket": "trait_refs", "title": "AKA Golden Soror 18k Gold on Sterling Pendant (Chain Sold Separately)", "handle": "aka-golden-soror-18k-gold-on-sterling-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-golden-soror-gold-vermeil_lifestyle_0101-2026-07-23_aitern_52771439247595.webp?v=1790616452", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-golden-soror-gold-vermeil_lifestyle_0101-2026-07-23_aitern_52771439247595.webp?v=1790616452", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-golden-soror-gold-vermeil_lifestyle_0101-2026-07-23_aitern_52771439247595.webp?v=1790616452", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["clothing", "pose"], "excluded_traits": ["model"], "caption": "AKA Golden Soror 18k Gold on Sterling Pendant (Chain Sold Separately)"}, {"id": "AKA-10", "org": "AKA", "kind": "trait_ref", "bucket": "trait_refs", "title": "AKA Ivy 18k Gold on Sterling Pendant (Chain Sold Separately)", "handle": "aka-ivy-18k-gold-on-sterling-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-ivy-18k-gold-plated__lifestyle_0101-2026-07-25_aitern_52758238298347.webp?v=1790455857", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-ivy-18k-gold-plated__lifestyle_0101-2026-07-25_aitern_52758238298347.webp?v=1790455857", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ss-aka-ivy-18k-gold-plated__lifestyle_0101-2026-07-25_aitern_52758238298347.webp?v=1790455857", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "AKA Ivy 18k Gold on Sterling Pendant (Chain Sold Separately)"}, {"id": "AKA-19", "org": "AKA", "kind": "trait_ref", "bucket": "trait_refs", "title": "AKA Shield Brooch", "handle": "aka-shield-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ss-shield-brooch_lifestyle_2026-11-5_aitern_53796029038827.webp?v=1794273601", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ss-shield-brooch_lifestyle_2026-11-5_aitern_53796029038827.webp?v=1794273601", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/aka-ss-shield-brooch_lifestyle_2026-11-5_aitern_53796029038827.webp?v=1794273601", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["pose"], "excluded_traits": [], "caption": "AKA Shield Brooch"}, {"id": "DST-01", "org": "DST", "kind": "storefront", "bucket": "models", "title": "Delta 18k Gold on Sterling Pendant (Chain Sold Separately) - Delta Sigma Theta", "handle": "delta-18k-gold-on-sterling-pendant-chain-sold-separately-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-gold-pendant-necklace_lifestyle_0101-2026-10-08_1_aitern_52983433232619.webp?v=1791575125", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-gold-pendant-necklace_lifestyle_0101-2026-10-08_1_aitern_52983433232619.webp?v=1791575125", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-gold-pendant-necklace_lifestyle_0101-2026-10-08_1_aitern_52983433232619.webp?v=1791575125", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Delta 18k Gold on Sterling Pendant (Chain Sold Separately) - Delta Sigma Theta"}, {"id": "DST-02", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ 1913 Brooch - Delta Sigma Theta", "handle": "1913-brooch-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-1913-brooch_lifestyle_2026-11-5_aitern_53796028874987.webp?v=1794273777", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-1913-brooch_lifestyle_2026-11-5_aitern_53796028874987.webp?v=1794273777", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-1913-brooch_lifestyle_2026-11-5_aitern_53796028874987.webp?v=1794273777", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "ΔΣΘ 1913 Brooch - Delta Sigma Theta"}, {"id": "DST-03", "org": "DST", "kind": "storefront", "bucket": "models", "title": "1913 Pavé Script Necklace", "handle": "1913-pave-script-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-1913-pave-necklace_lifestyle_0101-2026-10-08_aitern_52982282846443.webp?v=1791572827", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-1913-pave-necklace_lifestyle_0101-2026-10-08_aitern_52982282846443.webp?v=1791572827", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-1913-pave-necklace_lifestyle_0101-2026-10-08_aitern_52982282846443.webp?v=1791572827", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background", "pose"], "caption": "1913 Pavé Script Necklace"}, {"id": "DST-05", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ Crest Red Agate Sterling Silver Necklace- Delta Sigma Theta", "handle": "crest-sterling-silver-necklace-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-crest-red-agate-necklace_lifestyle_0101-2026-10-08_aitern_52982775546091.webp?v=1791575812", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-crest-red-agate-necklace_lifestyle_0101-2026-10-08_aitern_52982775546091.webp?v=1791575812", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-crest-red-agate-necklace_lifestyle_0101-2026-10-08_aitern_52982775546091.webp?v=1791575812", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background"], "caption": "ΔΣΘ Crest Red Agate Sterling Silver Necklace- Delta Sigma Theta"}, {"id": "DST-06", "org": "DST", "kind": "storefront", "bucket": "models", "title": "Delta Sterling Silver Lavaliere Pendant (Chain Sold Separately)", "handle": "delta-sterling-silver-lavalier-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/delta-sterling-silver-lavaliere-pendant-lifestyle_bgx_0101-2026-11-01_aitern_53842028921067.webp?v=1794428380", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/delta-sterling-silver-lavaliere-pendant-lifestyle_bgx_0101-2026-11-01_aitern_53842028921067.webp?v=1794428380", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/delta-sterling-silver-lavaliere-pendant-lifestyle_bgx_0101-2026-11-01_aitern_53842028921067.webp?v=1794428380", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Delta Sterling Silver Lavaliere Pendant (Chain Sold Separately)"}, {"id": "DST-07", "org": "DST", "kind": "storefront", "bucket": "models", "title": "DST Fortitude 18k Gold on Sterling Pendant (Chain Sold Separately)- Delta Sigma Theta", "handle": "dst-fortitude-18k-gold-on-sterling-pendant-chain-sold-separately-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-fortitude-gold-vermeil-pendant_lifestyle_0101-2026-10-08_aitern_52941806731499.webp?v=1791482100", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-fortitude-gold-vermeil-pendant_lifestyle_0101-2026-10-08_aitern_52941806731499.webp?v=1791482100", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-fortitude-gold-vermeil-pendant_lifestyle_0101-2026-10-08_aitern_52941806731499.webp?v=1791482100", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "DST Fortitude 18k Gold on Sterling Pendant (Chain Sold Separately)- Delta Sigma Theta"}, {"id": "DST-11", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ Fortitude Silver Necklace - Delta Sigma Theta", "handle": "fortitude-silver-necklace-delta-sigma-theta-1", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-fortitude-silver-pendant_lifestyle_0101-2026-10-08_aitern_52941806633195.webp?v=1791481238", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-fortitude-silver-pendant_lifestyle_0101-2026-10-08_aitern_52941806633195.webp?v=1791481238", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-fortitude-silver-pendant_lifestyle_0101-2026-10-08_aitern_52941806633195.webp?v=1791481238", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing", "facial_expression"], "excluded_traits": ["background", "pose"], "caption": "ΔΣΘ Fortitude Silver Necklace - Delta Sigma Theta"}, {"id": "DST-13", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ Pavé Oo-oop Script Necklace - Delta Sigma Theta", "handle": "pave-oo-oop-script-necklace-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-oo-oop-pave-necklace_lifestyle_0101-2026-10-08_aitern_52982282879211.webp?v=1791572721", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-oo-oop-pave-necklace_lifestyle_0101-2026-10-08_aitern_52982282879211.webp?v=1791572721", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-oo-oop-pave-necklace_lifestyle_0101-2026-10-08_aitern_52982282879211.webp?v=1791572721", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "ΔΣΘ Pavé Oo-oop Script Necklace - Delta Sigma Theta"}, {"id": "DST-14", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ Radiant Pavé Triangle Necklace -  Delta Sigma Theta", "handle": "radiant-pave-triangle-necklace-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-radiant-pave-triangle-necklace_lifestyle_0101-2026-10-08_aitern_52983468785899.webp?v=1791575247", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-radiant-pave-triangle-necklace_lifestyle_0101-2026-10-08_aitern_52983468785899.webp?v=1791575247", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-radiant-pave-triangle-necklace_lifestyle_0101-2026-10-08_aitern_52983468785899.webp?v=1791575247", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "facial_expression"], "excluded_traits": [], "caption": "ΔΣΘ Radiant Pavé Triangle Necklace -  Delta Sigma Theta"}, {"id": "DST-15", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ Stained Glass Necklace - Delta Sigma Theta", "handle": "stained-glass-necklace-delta-sigma-theta-1", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-stained-glass-pendant_lifestyle_0101-2026-10-08_aitern_52941806764267.webp?v=1791482177", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-stained-glass-pendant_lifestyle_0101-2026-10-08_aitern_52941806764267.webp?v=1791482177", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-stained-glass-pendant_lifestyle_0101-2026-10-08_aitern_52941806764267.webp?v=1791482177", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "ΔΣΘ Stained Glass Necklace - Delta Sigma Theta"}, {"id": "DST-17", "org": "DST", "kind": "storefront", "bucket": "models", "title": "ΔΣΘ Torch of Wisdom 18k Gold on Sterling Pendant (Chain Sold Separately)- Delta Sigma Theta", "handle": "torch-of-wisdom-18k-gold-on-sterling-pendant-chain-sold-separately-delta-sigma-theta", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-gold-torch-of-wisdom_-necklace_lifestyle_0101-2026-10-05_aitern_52932371382507.webp?v=1791385246", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-gold-torch-of-wisdom_-necklace_lifestyle_0101-2026-10-05_aitern_52932371382507.webp?v=1791385246", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dst-gold-torch-of-wisdom_-necklace_lifestyle_0101-2026-10-05_aitern_52932371382507.webp?v=1791385246", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "background", "pose", "facial_expression"], "excluded_traits": ["clothing"], "caption": "ΔΣΘ Torch of Wisdom 18k Gold on Sterling Pendant (Chain Sold Separately)- Delta Sigma Theta"}, {"id": "SGR-03", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "1922 Gold Pavé Script Necklace", "handle": "1922-pave-script-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-1922-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242599147.webp?v=1792076578", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-1922-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242599147.webp?v=1792076578", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-1922-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242599147.webp?v=1792076578", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "1922 Gold Pavé Script Necklace"}, {"id": "SGR-04", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO 18k Gold on Sterling Lavaliere Pendant (Chain Sold Separately)", "handle": "sgrho-18k-gold-on-sterling-lavaliere-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-lavaliere-necklace_lifestyle_0101-2026-10-14_aitern_53126242402539.webp?v=1792076232", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-lavaliere-necklace_lifestyle_0101-2026-10-14_aitern_53126242402539.webp?v=1792076232", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-lavaliere-necklace_lifestyle_0101-2026-10-14_aitern_53126242402539.webp?v=1792076232", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "SGRHO 18k Gold on Sterling Lavaliere Pendant (Chain Sold Separately)"}, {"id": "SGR-06", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO 2026 Boule Pin", "handle": "sgrho-boule-pin", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-2026-boule-pin_lifestyle_2026-11-5_aitern_53784234655979.webp?v=1794242453", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-2026-boule-pin_lifestyle_2026-11-5_aitern_53784234655979.webp?v=1794242453", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-2026-boule-pin_lifestyle_2026-11-5_aitern_53784234655979.webp?v=1794242453", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model"], "excluded_traits": [], "caption": "SGRHO 2026 Boule Pin"}, {"id": "SGR-07", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO Founders Day Brooch", "handle": "sgrho-founders-day-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-founders-day-brooch_lifestyle_0101-2026-10-19_aitern_53231538241771.webp?v=1794597107", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-founders-day-brooch_lifestyle_0101-2026-10-19_aitern_53231538241771.webp?v=1794597107", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-founders-day-brooch_lifestyle_0101-2026-10-19_aitern_53231538241771.webp?v=1794597107", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing"], "excluded_traits": [], "caption": "SGRHO Founders Day Brooch"}, {"id": "SGR-09", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO Gold Pavé Ee-yip Script Necklace", "handle": "sgrho-pave-ee-yip-script-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-ee-yip-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242566379.webp?v=1792078120", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-ee-yip-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242566379.webp?v=1792078120", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-ee-yip-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242566379.webp?v=1792078120", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing"], "excluded_traits": ["pose", "facial_expression"], "caption": "SGRHO Gold Pavé Ee-yip Script Necklace"}, {"id": "SGR-10", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO Gold Pavé Sigma Script Necklace", "handle": "sgrho-pave-sigma-script-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-sigma-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242042091.webp?v=1792078219", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-sigma-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242042091.webp?v=1792078219", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-gold-pave-sigma-script-necklace_lifestyle_0101-2026-10-14_aitern_53126242042091.webp?v=1792078219", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["clothing"], "caption": "SGRHO Gold Pavé Sigma Script Necklace"}, {"id": "SGR-13", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRho Poodle Brooch", "handle": "sgrho-poodle-pin", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-poodle-brooch_lifestyle_2026-11-5_aitern_53784234721515.webp?v=1794242106", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-poodle-brooch_lifestyle_2026-11-5_aitern_53784234721515.webp?v=1794242106", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-poodle-brooch_lifestyle_2026-11-5_aitern_53784234721515.webp?v=1794242106", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "facial_expression"], "excluded_traits": [], "caption": "SGRho Poodle Brooch"}, {"id": "SGR-14", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRho Shield 18k Gold on Sterling Pendant (Chain Sold Separately)", "handle": "sgrho-shield-18k-gold-on-sterling-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-shield-gold-necklace_lifestyle_0101-2026-10-15_aitern_53153480868075.webp?v=1792164277", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-shield-gold-necklace_lifestyle_0101-2026-10-15_aitern_53153480868075.webp?v=1792164277", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-shield-gold-necklace_lifestyle_0101-2026-10-15_aitern_53153480868075.webp?v=1792164277", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing"], "excluded_traits": [], "caption": "SGRho Shield 18k Gold on Sterling Pendant (Chain Sold Separately)"}, {"id": "SGR-15", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRho \"Sigma\" Gold Statement Pendant (Chain Sold Separately)", "handle": "sgrho-sigma-gold-statement-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-_sigma_-gold-statement-necklace_lifestyle_0101-2026-10-15_aitern_53153480933611.webp?v=1792163944", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-_sigma_-gold-statement-necklace_lifestyle_0101-2026-10-15_aitern_53153480933611.webp?v=1792163944", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-_sigma_-gold-statement-necklace_lifestyle_0101-2026-10-15_aitern_53153480933611.webp?v=1792163944", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "SGRho \"Sigma\" Gold Statement Pendant (Chain Sold Separately)"}, {"id": "SGR-17", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO Yellow Rose Necklace", "handle": "sgrho-yellow-rose-necklace-1", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-yellow-rose-necklace_lifestyle_0101_2026-10-27_aitern_53550509981931.webp?v=1793376704", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-yellow-rose-necklace_lifestyle_0101_2026-10-27_aitern_53550509981931.webp?v=1793376704", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-yellow-rose-necklace_lifestyle_0101_2026-10-27_aitern_53550509981931.webp?v=1793376704", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "facial_expression"], "excluded_traits": [], "caption": "SGRHO Yellow Rose Necklace"}, {"id": "SGR-18", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRho Yellow Rose Pendant (Chain Sold Separately)", "handle": "sgrho-yellow-rose-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-yellow-rose-pendant-necklace_lifestyle_0101-2026-10-14_aitern_53126242468075.webp?v=1792078055", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-yellow-rose-pendant-necklace_lifestyle_0101-2026-10-14_aitern_53126242468075.webp?v=1792078055", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-yellow-rose-pendant-necklace_lifestyle_0101-2026-10-14_aitern_53126242468075.webp?v=1792078055", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": ["facial_expression"], "caption": "SGRho Yellow Rose Pendant (Chain Sold Separately)"}, {"id": "SGR-22", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRHO Gold Torch Necklace with Chain", "handle": "sgrho-gold-torch-pendant-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/SGRHO-gold-torch-necklace_lifestyle_0101_2026-10-27.webp?v=1793820174", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/SGRHO-gold-torch-necklace_lifestyle_0101_2026-10-27.webp?v=1793820174", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/SGRHO-gold-torch-necklace_lifestyle_0101_2026-10-27.webp?v=1793820174", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "facial_expression"], "excluded_traits": [], "caption": "SGRHO Gold Torch Necklace with Chain"}, {"id": "SGR-23", "org": "SGRho", "kind": "storefront", "bucket": "models", "title": "SGRho \"Sigma\" Sterling Silver Statement Pendant (Chain Sold Separately)", "handle": "sgrho-sigma-sterling-silver-statement-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-_sigma_-sterling-silver-statement-necklace_lifestyle_0101-2026-10-15.webp?v=1793820738", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-_sigma_-sterling-silver-statement-necklace_lifestyle_0101-2026-10-15.webp?v=1793820738", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-_sigma_-sterling-silver-statement-necklace_lifestyle_0101-2026-10-15.webp?v=1793820738", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing", "pose"], "excluded_traits": ["facial_expression"], "caption": "SGRho \"Sigma\" Sterling Silver Statement Pendant (Chain Sold Separately)"}, {"id": "SGR-01", "org": "SGRho", "kind": "trait_ref", "bucket": "trait_refs", "title": "SGRho Founders' Day Gold Necklace", "handle": "sgrho-founders-day-gold-pendant-with-gold-vermeil-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-founders_-day-gold-necklace_lifestyle_0101-2026-10-14_aitern_53126242500843.webp?v=1792076035", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-founders_-day-gold-necklace_lifestyle_0101-2026-10-14_aitern_53126242500843.webp?v=1792076035", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-founders_-day-gold-necklace_lifestyle_0101-2026-10-14_aitern_53126242500843.webp?v=1792076035", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["background", "clothing"], "excluded_traits": ["pose", "facial_expression"], "caption": "SGRho Founders' Day Gold Necklace"}, {"id": "SGR-02", "org": "SGRho", "kind": "trait_ref", "bucket": "trait_refs", "title": "SGRHO Radiant Pavé Poodle Necklace", "handle": "sgrho-radiant-pave-poodle-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-ss-radiant-pave-poodle-necklace-lifestyle_bgx_0101-2026-11-010_aitern_53842029052139.webp?v=1794428461", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-ss-radiant-pave-poodle-necklace-lifestyle_bgx_0101-2026-11-010_aitern_53842029052139.webp?v=1794428461", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-ss-radiant-pave-poodle-necklace-lifestyle_bgx_0101-2026-11-010_aitern_53842029052139.webp?v=1794428461", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["clothing"], "excluded_traits": [], "caption": "SGRHO Radiant Pavé Poodle Necklace"}, {"id": "SGR-08", "org": "SGRho", "kind": "trait_ref", "bucket": "trait_refs", "title": "SGRHO 1922 Brooch", "handle": "sgrho-gold-1922-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-1922-brooch_lifestyle_2026-11-5_aitern_53784234688747.webp?v=1794241828", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-1922-brooch_lifestyle_2026-11-5_aitern_53784234688747.webp?v=1794241828", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-1922-brooch_lifestyle_2026-11-5_aitern_53784234688747.webp?v=1794241828", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["clothing"], "excluded_traits": ["facial_expression"], "caption": "SGRHO 1922 Brooch"}, {"id": "SGR-16", "org": "SGRho", "kind": "trait_ref", "bucket": "trait_refs", "title": "SGRho Signature Medallion 18k Gold on Sterling Pendant (Chain Sold Separately)", "handle": "sgrho-signature-medallion-18k-gold-on-sterling-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-signature-medallion-gold-vermeil-necklace_lifestyle_0101-2026-1_aitern_53126242107627.webp?v=1792077598", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-signature-medallion-gold-vermeil-necklace_lifestyle_0101-2026-1_aitern_53126242107627.webp?v=1792077598", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/sgrho-signature-medallion-gold-vermeil-necklace_lifestyle_0101-2026-1_aitern_53126242107627.webp?v=1792077598", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["background", "pose"], "excluded_traits": [], "caption": "SGRho Signature Medallion 18k Gold on Sterling Pendant (Chain Sold Separately)"}, {"id": "ZPB-01", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPhiB Dove Pendant (Chain Sold Separately)", "handle": "zphib-dove-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-sterling-silver-dove-necklace_lifestyle_0101-2026-10-09_aitern_53103873655019.webp?v=1792000017", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-sterling-silver-dove-necklace_lifestyle_0101-2026-10-09_aitern_53103873655019.webp?v=1792000017", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-sterling-silver-dove-necklace_lifestyle_0101-2026-10-09_aitern_53103873655019.webp?v=1792000017", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "background", "pose", "facial_expression"], "excluded_traits": ["clothing"], "caption": "ZPhiB Dove Pendant (Chain Sold Separately)"}, {"id": "ZPB-03", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "Sunburst ZPHIB Shield Pendant with Royal Blue Zirconia (Chain Sold Separately)", "handle": "sunburst-zphib-shield-pendant-sterling-silver-with-blue-stone-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-sunburst-shield-pendant-with-royal-blue-zirconia-necklace_lifes_aitern_53103871459563.webp?v=1791998676", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-sunburst-shield-pendant-with-royal-blue-zirconia-necklace_lifes_aitern_53103871459563.webp?v=1791998676", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-sunburst-shield-pendant-with-royal-blue-zirconia-necklace_lifes_aitern_53103871459563.webp?v=1791998676", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Sunburst ZPHIB Shield Pendant with Royal Blue Zirconia (Chain Sold Separately)"}, {"id": "ZPB-04", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "Zeta Sterling Silver Lavaliere Pendant (Chain Sold Separately)", "handle": "zeta-sterling-silver-lavalier-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-lavaliere-silver-pendant_lifestyle_0101-2026-10-08_aitern_52942006190315.webp?v=1791575350", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-lavaliere-silver-pendant_lifestyle_0101-2026-10-08_aitern_52942006190315.webp?v=1791575350", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-lavaliere-silver-pendant_lifestyle_0101-2026-10-08_aitern_52942006190315.webp?v=1791575350", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Zeta Sterling Silver Lavaliere Pendant (Chain Sold Separately)"}, {"id": "ZPB-07", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPHIB Founders' Day Necklace", "handle": "zphib-founders-day-necklace-2", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-founders_-day-necklace_lifestyle_0101-2026-10-14_aitern_53126242009323.webp?v=1792077790", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-founders_-day-necklace_lifestyle_0101-2026-10-14_aitern_53126242009323.webp?v=1792077790", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-founders_-day-necklace_lifestyle_0101-2026-10-14_aitern_53126242009323.webp?v=1792077790", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing"], "excluded_traits": [], "caption": "ZPHIB Founders' Day Necklace"}, {"id": "ZPB-08", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPHIB Pavé Eeikee Script Necklace", "handle": "zphib-pave-eeikee-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-ee-i-kee-pave-pendant_lifestyle_0101-2026-10-08_aitern_52942006583531.webp?v=1791483327", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-ee-i-kee-pave-pendant_lifestyle_0101-2026-10-08_aitern_52942006583531.webp?v=1791483327", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-ee-i-kee-pave-pendant_lifestyle_0101-2026-10-08_aitern_52942006583531.webp?v=1791483327", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": [], "caption": "ZPHIB Pavé Eeikee Script Necklace"}, {"id": "ZPB-09", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPHIB Pavé Zeta Script Necklace", "handle": "zphib-pave-zeta-script-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-zeta-pave-pendant_lifestyle_0101-2026-10-08_aitern_52942006223083.webp?v=1791483202", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-zeta-pave-pendant_lifestyle_0101-2026-10-08_aitern_52942006223083.webp?v=1791483202", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-zeta-pave-pendant_lifestyle_0101-2026-10-08_aitern_52942006223083.webp?v=1791483202", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "ZPHIB Pavé Zeta Script Necklace"}, {"id": "ZPB-11", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPHIB Shield Brooch", "handle": "zphib-shield-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-shield-brooch_lifestyle_2026-11-5_aitern_53842028953835.webp?v=1794428822", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-shield-brooch_lifestyle_2026-11-5_aitern_53842028953835.webp?v=1794428822", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-shield-brooch_lifestyle_2026-11-5_aitern_53842028953835.webp?v=1794428822", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "ZPHIB Shield Brooch"}, {"id": "ZPB-12", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPHIB White Rose Necklace", "handle": "zphib-white-rose-necklace-1", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-white-rose-necklace-lifestyle_bgx_0101-2026-11-04_aitern_53691732721899.webp?v=1793894739", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-white-rose-necklace-lifestyle_bgx_0101-2026-11-04_aitern_53691732721899.webp?v=1793894739", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-white-rose-necklace-lifestyle_bgx_0101-2026-11-04_aitern_53691732721899.webp?v=1793894739", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "facial_expression"], "excluded_traits": [], "caption": "ZPHIB White Rose Necklace"}, {"id": "ZPB-15", "org": "ZPhiB", "kind": "storefront", "bucket": "models", "title": "ZPHIB Shield Pendant (Chain Sold Separately)", "handle": "zphib-shield-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-shield-pendant-lifestyle_bgx_0101-2026-11-04_aitern_53691732197611.webp?v=1793896356", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-shield-pendant-lifestyle_bgx_0101-2026-11-04_aitern_53691732197611.webp?v=1793896356", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-shield-pendant-lifestyle_bgx_0101-2026-11-04_aitern_53691732197611.webp?v=1793896356", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing"], "excluded_traits": [], "caption": "ZPHIB Shield Pendant (Chain Sold Separately)"}, {"id": "ZPB-05", "org": "ZPhiB", "kind": "trait_ref", "bucket": "trait_refs", "title": "ZPHIB 1920 Brooch", "handle": "zphib-1920-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-1920-brooch_lifestyle_2026-11-5_aitern_53783934009579.webp?v=1794240356", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-1920-brooch_lifestyle_2026-11-5_aitern_53783934009579.webp?v=1794240356", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-1920-brooch_lifestyle_2026-11-5_aitern_53783934009579.webp?v=1794240356", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["clothing"], "excluded_traits": [], "caption": "ZPHIB 1920 Brooch"}, {"id": "ZPB-06", "org": "ZPhiB", "kind": "trait_ref", "bucket": "trait_refs", "title": "ZPhiB Dove Gold Pendant (Chain Sold Separately)", "handle": "zphib-dove-gold-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ZPhiB-dove-gold-pendant-gold-necklace_lifestyle_0101-2026-10-30.webp?v=1793820310", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ZPhiB-dove-gold-pendant-gold-necklace_lifestyle_0101-2026-10-30.webp?v=1793820310", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ZPhiB-dove-gold-pendant-gold-necklace_lifestyle_0101-2026-10-30.webp?v=1793820310", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["pose"], "excluded_traits": [], "caption": "ZPhiB Dove Gold Pendant (Chain Sold Separately)"}, {"id": "ZPB-13", "org": "ZPhiB", "kind": "trait_ref", "bucket": "trait_refs", "title": "ZPHIB \"Z\" Statement Pendant (Chain Sold Separately)", "handle": "zphib-z-statement-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-_z_-statement-pendant-lifestyle_bgx_0101-2026-11-04_aitern_53691732656363.webp?v=1793897644", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-_z_-statement-pendant-lifestyle_bgx_0101-2026-11-04_aitern_53691732656363.webp?v=1793897644", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/zphib-_z_-statement-pendant-lifestyle_bgx_0101-2026-11-04_aitern_53691732656363.webp?v=1793897644", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["clothing"], "excluded_traits": [], "caption": "ZPHIB \"Z\" Statement Pendant (Chain Sold Separately)"}, {"id": "APA-01", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Black Onyx Dogtag with Chain", "handle": "alpha-phi-alpha-black-onyx-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-black-onyx-dogtag-with-chain_lifestyle_0101-2026-10-1_aitern_53425916936427.webp?v=1793033595", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-black-onyx-dogtag-with-chain_lifestyle_0101-2026-10-1_aitern_53425916936427.webp?v=1793033595", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-black-onyx-dogtag-with-chain_lifestyle_0101-2026-10-1_aitern_53425916936427.webp?v=1793033595", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Alpha Phi Alpha Black Onyx Dogtag with Chain"}, {"id": "APA-02", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Black Pavé Cuban Chain Necklace", "handle": "alpha-phi-alpha-black-pave-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-black-pave-cuban-link_lifestyle_0101-2026-10-19_aitern_53425917001963.webp?v=1793029712", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-black-pave-cuban-link_lifestyle_0101-2026-10-19_aitern_53425917001963.webp?v=1793029712", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-black-pave-cuban-link_lifestyle_0101-2026-10-19_aitern_53425917001963.webp?v=1793029712", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Alpha Phi Alpha Black Pavé Cuban Chain Necklace"}, {"id": "APA-03", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Black Pavé Dogtag with Chain", "handle": "alpha-phi-alpha-black-pave-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha_phi_alpha-black-pave-dogtag-with-chain_lifestyle_0101-2026-10-1_aitern_53425917034731.webp?v=1793033755", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha_phi_alpha-black-pave-dogtag-with-chain_lifestyle_0101-2026-10-1_aitern_53425917034731.webp?v=1793033755", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha_phi_alpha-black-pave-dogtag-with-chain_lifestyle_0101-2026-10-1_aitern_53425917034731.webp?v=1793033755", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "Sunglasses", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Alpha Phi Alpha Black Pavé Dogtag with Chain"}, {"id": "APA-04", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Gold Cuban Chain Necklace", "handle": "alpha-phi-alpha-gold-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-cuban-chain-necklace_lifestyle_0101_2026-10-27_aitern_53492158628075.webp?v=1793202203", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-cuban-chain-necklace_lifestyle_0101_2026-10-27_aitern_53492158628075.webp?v=1793202203", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-cuban-chain-necklace_lifestyle_0101_2026-10-27_aitern_53492158628075.webp?v=1793202203", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Half-Face / Chin Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Alpha Phi Alpha Gold Cuban Chain Necklace"}, {"id": "APA-05", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Gold Cuban Link Bracelet", "handle": "alpha-phi-alpha-gold-cuban-link-bracelet", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-cuban-link-bracelet-lifestyle_bgx_0101-2026-11-0_aitern_53691732820203.webp?v=1793898497", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-cuban-link-bracelet-lifestyle_bgx_0101-2026-11-0_aitern_53691732820203.webp?v=1793898497", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-cuban-link-bracelet-lifestyle_bgx_0101-2026-11-0_aitern_53691732820203.webp?v=1793898497", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "pose"], "excluded_traits": [], "caption": "Alpha Phi Alpha Gold Cuban Link Bracelet"}, {"id": "APA-06", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Gold Dogtag with Chain", "handle": "alpha-phi-alpha-gold-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238134507.webp?v=1790455408", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238134507.webp?v=1790455408", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238134507.webp?v=1790455408", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Alpha Phi Alpha Gold Dogtag with Chain"}, {"id": "APA-07", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Iced Out Gold Cuban Chain Necklace", "handle": "alpha-phi-alpha-iced-out-gold-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-iced-out-gold-cuban-chain-necklace_lifestyle_0101_202_aitern_53492159611115.webp?v=1793202259", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-iced-out-gold-cuban-chain-necklace_lifestyle_0101_202_aitern_53492159611115.webp?v=1793202259", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-iced-out-gold-cuban-chain-necklace_lifestyle_0101_202_aitern_53492159611115.webp?v=1793202259", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Half-Face / Chin Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "pose", "facial_expression"], "excluded_traits": ["background", "clothing"], "caption": "Alpha Phi Alpha Iced Out Gold Cuban Chain Necklace"}, {"id": "APA-08", "org": "Alpha Phi Alpha", "kind": "storefront", "bucket": "models", "title": "Alpha Phi Alpha Shield Gold Necklace", "handle": "alpha-phi-alpha-shield-gold-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-shield-gold-necklace_lifestyle_0101-2026-10-19_aitern_53425916969195.webp?v=1793030406", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-shield-gold-necklace_lifestyle_0101-2026-10-19_aitern_53425916969195.webp?v=1793030406", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alpha-phi-alpha-shield-gold-necklace_lifestyle_0101-2026-10-19_aitern_53425916969195.webp?v=1793030406", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "Sunglasses", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": ["background"], "caption": "Alpha Phi Alpha Shield Gold Necklace"}, {"id": "KAP-01", "org": "Kappa Alpha Psi", "kind": "storefront", "bucket": "models", "title": "Diamond K Necklace", "handle": "diamond-k-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/gemini_generated_image_kkdmivkkdmivkkdm_aitern_54529871413483.webp?v=1796241552", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/gemini_generated_image_kkdmivkkdmivkkdm_aitern_54529871413483.webp?v=1796241552", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/gemini_generated_image_kkdmivkkdmivkkdm_aitern_54529871413483.webp?v=1796241552", "source": "shopify", "source_badge": "Shopify PNG (2000×2000)", "width": 2000, "height": 2000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": ["background"], "caption": "Diamond K Necklace"}, {"id": "KAP-02", "org": "Kappa Alpha Psi", "kind": "storefront", "bucket": "models", "title": "Kappa Alpha Psi Gold Dogtag with Chain", "handle": "kappa-alpha-psi-gold-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-gold-dogtag-model_0101-2026-09-22_aitern_52741730074859.webp?v=1790286123", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-gold-dogtag-model_0101-2026-09-22_aitern_52741730074859.webp?v=1790286123", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-gold-dogtag-model_0101-2026-09-22_aitern_52741730074859.webp?v=1790286123", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Kappa Alpha Psi Gold Dogtag with Chain"}, {"id": "KAP-03", "org": "Kappa Alpha Psi", "kind": "storefront", "bucket": "models", "title": "Kappa Alpha Psi Iced Out Gold Cuban Chain Necklace", "handle": "kappa-alpha-psi-iced-out-gold-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-iced-out-gold-cuban-chain-necklace-lifestyle_0101-202_aitern_54073426346219.webp?v=1795036392", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-iced-out-gold-cuban-chain-necklace-lifestyle_0101-202_aitern_54073426346219.webp?v=1795036392", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-iced-out-gold-cuban-chain-necklace-lifestyle_0101-202_aitern_54073426346219.webp?v=1795036392", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Half-Face / Chin Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "Kappa Alpha Psi Iced Out Gold Cuban Chain Necklace"}, {"id": "KAP-04", "org": "Kappa Alpha Psi", "kind": "storefront", "bucket": "models", "title": "Kappa Alpha Psi Shield Gold Necklace", "handle": "kappa-alpha-psi-shield-gold-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-gold_lifestyle_0101_2026-10-27_aitern_53492158660843.webp?v=1793203362", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-gold_lifestyle_0101_2026-10-27_aitern_53492158660843.webp?v=1793203362", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-gold_lifestyle_0101_2026-10-27_aitern_53492158660843.webp?v=1793203362", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "Sunglasses", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background"], "excluded_traits": [], "caption": "Kappa Alpha Psi Shield Gold Necklace"}, {"id": "KAP-05", "org": "Kappa Alpha Psi", "kind": "storefront", "bucket": "models", "title": "Kappa Alpha Psi Shield Silver Necklace", "handle": "kappa-alpha-psi-shield-silver-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-silver_lifestyle_0101_2026-10-27_aitern_53492159054059.webp?v=1793202658", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-silver_lifestyle_0101_2026-10-27_aitern_53492159054059.webp?v=1793202658", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-shield-silver_lifestyle_0101_2026-10-27_aitern_53492159054059.webp?v=1793202658", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "Hand Over Eye", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "facial_expression"], "excluded_traits": [], "caption": "Kappa Alpha Psi Shield Silver Necklace"}, {"id": "KAP-06", "org": "Kappa Alpha Psi", "kind": "storefront", "bucket": "models", "title": "Kappa Alpha Psi Pavé Cuban Chain Necklace", "handle": "kappa-alpha-psi-pave-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_53863809155307.webp?v=1794511192", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_53863809155307.webp?v=1794511192", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/kappa-alpha-psi-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_53863809155307.webp?v=1794511192", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "Kappa Alpha Psi Pavé Cuban Chain Necklace"}, {"id": "KAP-GEN-01_v1", "org": "Kappa Alpha Psi", "kind": "generated", "bucket": "generated_fraternity", "title": "Kappa Alpha Psi — New Candidate (KAP-GEN-01_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/KAP-GEN-01_v1.jpg", "full_url": "assets/generated_fraternity/KAP-GEN-01_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 43 years old with warm medium-dark brown skin, close-cropped neat hairline with a sharp lineup, neatly trimmed short beard and mustache, warm charismatic smile, facing the camera; a tailored solid cream off-white structured blazer worn open over a rich dark crimson matte crewneck fine-knit top leaving the upper chest clean so gold jewelry stands out clearly, no patterns, no logos, no text"}, {"id": "KAP-GEN-01_v2", "org": "Kappa Alpha Psi", "kind": "generated", "bucket": "generated_fraternity", "title": "Kappa Alpha Psi — New Candidate (KAP-GEN-01_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/KAP-GEN-01_v2.jpg", "full_url": "assets/generated_fraternity/KAP-GEN-01_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 43 years old with warm medium-dark brown skin, close-cropped neat hairline with a sharp lineup, neatly trimmed short beard and mustache, warm charismatic smile, facing the camera; a tailored solid cream off-white structured blazer worn open over a rich dark crimson matte crewneck fine-knit top leaving the upper chest clean so gold jewelry stands out clearly, no patterns, no logos, no text"}, {"id": "OPP-01", "org": "Omega Psi Phi", "kind": "storefront", "bucket": "models", "title": "Omega Psi Phi Gold Dogtag with Chain", "handle": "omega-psi-phi-gold-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238331115.webp?v=1790455237", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238331115.webp?v=1790455237", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-gold-dogtag__lifestyle_0101-2026-07-23_aitern_52758238331115.webp?v=1790455237", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Omega Psi Phi Gold Dogtag with Chain"}, {"id": "OPP-02", "org": "Omega Psi Phi", "kind": "storefront", "bucket": "models", "title": "Omega Psi Phi Pavé Cuban Chain Necklace", "handle": "omega-psi-phi-pave-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426051307.webp?v=1795032119", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426051307.webp?v=1795032119", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426051307.webp?v=1795032119", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Half-Face / Chin Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "pose", "facial_expression"], "excluded_traits": ["background"], "caption": "Omega Psi Phi Pavé Cuban Chain Necklace"}, {"id": "OPP-03", "org": "Omega Psi Phi", "kind": "storefront", "bucket": "models", "title": "Omega Psi Phi Shield Gold Necklace", "handle": "omega-psi-phi-shield-gold-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-shield-gold-necklace_lifestyle_0101_2026-10-27_aitern_53492158988523.webp?v=1793202082", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-shield-gold-necklace_lifestyle_0101_2026-10-27_aitern_53492158988523.webp?v=1793202082", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-shield-gold-necklace_lifestyle_0101_2026-10-27_aitern_53492158988523.webp?v=1793202082", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Half-Face / Chin Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Omega Psi Phi Shield Gold Necklace"}, {"id": "OPP-04", "org": "Omega Psi Phi", "kind": "storefront", "bucket": "models", "title": "Omega Psi Phi Iced Out Gold Cuban Chain Necklace", "handle": "omega-psi-phi-iced-out-gold-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-iced-out-gold-cuban-chain-necklace-lifestyle_0101-2026_aitern_54073426608363.webp?v=1795032193", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-iced-out-gold-cuban-chain-necklace-lifestyle_0101-2026_aitern_54073426608363.webp?v=1795032193", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-iced-out-gold-cuban-chain-necklace-lifestyle_0101-2026_aitern_54073426608363.webp?v=1795032193", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "facial_expression"], "excluded_traits": [], "caption": "Omega Psi Phi Iced Out Gold Cuban Chain Necklace"}, {"id": "OPP-05", "org": "Omega Psi Phi", "kind": "storefront", "bucket": "models", "title": "Omega Psi Phi Pendant with Chain", "handle": "omega-psi-phi-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega_psi-phi-pendant-necklace_lifestyle_0101_2026-10-27_aitern_53492160233707.webp?v=1793291859", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega_psi-phi-pendant-necklace_lifestyle_0101_2026-10-27_aitern_53492160233707.webp?v=1793291859", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega_psi-phi-pendant-necklace_lifestyle_0101_2026-10-27_aitern_53492160233707.webp?v=1793291859", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Omega Psi Phi Pendant with Chain"}, {"id": "OPP-GEN-01_v1", "org": "Omega Psi Phi", "kind": "generated", "bucket": "generated_fraternity", "title": "Omega Psi Phi — New Candidate (OPP-GEN-01_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/OPP-GEN-01_v1.jpg", "full_url": "assets/generated_fraternity/OPP-GEN-01_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 44 years old with deep dark-brown skin, strong cheekbones, a neatly trimmed salt-and-pepper beard, a low tapered fade haircut, warm composed half-smile, looking calmly toward the camera; a tailored deep royal-purple wool blazer worn open over a solid matte charcoal-black crewneck knit sweater leaving the upper chest clean and solid so a gold chain stands out clearly, no patterns, no logos, no text"}, {"id": "OPP-GEN-01_v2", "org": "Omega Psi Phi", "kind": "generated", "bucket": "generated_fraternity", "title": "Omega Psi Phi — New Candidate (OPP-GEN-01_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/OPP-GEN-01_v2.jpg", "full_url": "assets/generated_fraternity/OPP-GEN-01_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 44 years old with deep dark-brown skin, strong cheekbones, a neatly trimmed salt-and-pepper beard, a low tapered fade haircut, warm composed half-smile, looking calmly toward the camera; a tailored deep royal-purple wool blazer worn open over a solid matte charcoal-black crewneck knit sweater leaving the upper chest clean and solid so a gold chain stands out clearly, no patterns, no logos, no text"}, {"id": "OPP-GEN-02_v1", "org": "Omega Psi Phi", "kind": "generated", "bucket": "generated_fraternity", "title": "Omega Psi Phi — New Candidate (OPP-GEN-02_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/OPP-GEN-02_v1.jpg", "full_url": "assets/generated_fraternity/OPP-GEN-02_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 29 years old with warm medium-brown skin, short neat two-strand twists with clean tapered sides, light trimmed mustache and neat goatee, relaxed approachable smile, facing the camera; a structured dark royal-purple overshirt jacket worn open over a clean heavyweight matte black crewneck t-shirt, no patterns, no logos, no text"}, {"id": "OPP-GEN-02_v2", "org": "Omega Psi Phi", "kind": "generated", "bucket": "generated_fraternity", "title": "Omega Psi Phi — New Candidate (OPP-GEN-02_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/OPP-GEN-02_v2.jpg", "full_url": "assets/generated_fraternity/OPP-GEN-02_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 29 years old with warm medium-brown skin, short neat two-strand twists with clean tapered sides, light trimmed mustache and neat goatee, relaxed approachable smile, facing the camera; a structured dark royal-purple overshirt jacket worn open over a clean heavyweight matte black crewneck t-shirt, no patterns, no logos, no text"}, {"id": "OPP-06", "org": "Omega Psi Phi", "kind": "trait_ref", "bucket": "trait_refs", "title": "Omega Psi Phi Shield Silver Necklace", "handle": "omega-psi-phi-shield-silver-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-shield-silver-necklace_lifestyle_0101_2026-10-27_aitern_53492160921835.webp?v=1793295921", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-shield-silver-necklace_lifestyle_0101_2026-10-27_aitern_53492160921835.webp?v=1793295921", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/omega-psi-phi-shield-silver-necklace_lifestyle_0101_2026-10-27_aitern_53492160921835.webp?v=1793295921", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["background", "clothing", "pose", "facial_expression"], "excluded_traits": ["model"], "caption": "Omega Psi Phi Shield Silver Necklace"}, {"id": "PBS-01", "org": "Phi Beta Sigma", "kind": "storefront", "bucket": "models", "title": "Phi Beta Sigma Iced Out Silver Cuban Chain Necklace", "handle": "phi-beta-sigma-iced-out-silver-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-iced-out-silver-cuban-chain-necklace-lifestyle_0101-20_aitern_54073426542827.webp?v=1795032056", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-iced-out-silver-cuban-chain-necklace-lifestyle_0101-20_aitern_54073426542827.webp?v=1795032056", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-iced-out-silver-cuban-chain-necklace-lifestyle_0101-20_aitern_54073426542827.webp?v=1795032056", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Half-Face / Chin Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "facial_expression"], "excluded_traits": [], "caption": "Phi Beta Sigma Iced Out Silver Cuban Chain Necklace"}, {"id": "PBS-02", "org": "Phi Beta Sigma", "kind": "storefront", "bucket": "models", "title": "Phi Beta Sigma Shield Silver Necklace", "handle": "phi-beta-sigma-shield-silver-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-shield-silver_lifestyle_0101_2026-10-27_aitern_53492160266475.webp?v=1793203279", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-shield-silver_lifestyle_0101_2026-10-27_aitern_53492160266475.webp?v=1793203279", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-shield-silver_lifestyle_0101_2026-10-27_aitern_53492160266475.webp?v=1793203279", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "Sunglasses", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Phi Beta Sigma Shield Silver Necklace"}, {"id": "PBS-03", "org": "Phi Beta Sigma", "kind": "storefront", "bucket": "models", "title": "Phi Beta Sigma Silver Dogtag with Chain", "handle": "phi-beta-sigma-silver-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-dogtag__lifestyle_0101-2026-10-09_aitern_52983076815083.webp?v=1791574971", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-dogtag__lifestyle_0101-2026-10-09_aitern_52983076815083.webp?v=1791574971", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-dogtag__lifestyle_0101-2026-10-09_aitern_52983076815083.webp?v=1791574971", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Phi Beta Sigma Silver Dogtag with Chain"}, {"id": "PBS-04a", "org": "Phi Beta Sigma", "kind": "storefront", "bucket": "models", "title": "Phi Beta Sigma Pavé Cuban Chain Necklace", "handle": "phi-beta-sigma-pave-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426575595.webp?v=1795031663", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426575595.webp?v=1795031663", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-pave-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426575595.webp?v=1795031663", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing", "facial_expression"], "excluded_traits": ["background"], "caption": "Phi Beta Sigma Pavé Cuban Chain Necklace"}, {"id": "PBS-04b", "org": "Phi Beta Sigma", "kind": "storefront", "bucket": "models", "title": "Phi Beta Sigma Silver Cuban Chain Necklace", "handle": "phi-beta-sigma-silver-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426084075.webp?v=1795016521", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426084075.webp?v=1795016521", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/phi-beta-sigma-silver-cuban-chain-necklace-lifestyle_0101-2026-11-010_aitern_54073426084075.webp?v=1795016521", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "pose", "facial_expression"], "excluded_traits": [], "caption": "Phi Beta Sigma Silver Cuban Chain Necklace"}, {"id": "PBS-GEN-01_v1", "org": "Phi Beta Sigma", "kind": "generated", "bucket": "generated_fraternity", "title": "Phi Beta Sigma — New Candidate (PBS-GEN-01_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/PBS-GEN-01_v1.jpg", "full_url": "assets/generated_fraternity/PBS-GEN-01_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Silver Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 41 years old with rich dark-brown skin, a neatly sculpted full beard, crisp low 360 waves with a sharp taper, warm confident expression, facing the camera; a tailored light stone-white unstructured blazer worn open over a solid deep royal-blue heavyweight matte crewneck sweater leaving the upper chest clean and solid so a silver chain stands out sharply, no patterns, no logos, no text"}, {"id": "PBS-GEN-01_v2", "org": "Phi Beta Sigma", "kind": "generated", "bucket": "generated_fraternity", "title": "Phi Beta Sigma — New Candidate (PBS-GEN-01_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/PBS-GEN-01_v2.jpg", "full_url": "assets/generated_fraternity/PBS-GEN-01_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Silver Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 41 years old with rich dark-brown skin, a neatly sculpted full beard, crisp low 360 waves with a sharp taper, warm confident expression, facing the camera; a tailored light stone-white unstructured blazer worn open over a solid deep royal-blue heavyweight matte crewneck sweater leaving the upper chest clean and solid so a silver chain stands out sharply, no patterns, no logos, no text"}, {"id": "PBS-GEN-02_v1", "org": "Phi Beta Sigma", "kind": "generated", "bucket": "generated_fraternity", "title": "Phi Beta Sigma — New Candidate (PBS-GEN-02_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/PBS-GEN-02_v1.jpg", "full_url": "assets/generated_fraternity/PBS-GEN-02_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Silver Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 30 years old with warm medium-brown skin, short defined natural curls on top with a clean fade, light neatly groomed stubble and mustache, easy natural smile, facing the camera; a crisp off-white heavyweight linen overshirt worn open over a clean solid deep royal-blue crewneck t-shirt, no patterns, no logos, no text"}, {"id": "PBS-GEN-02_v2", "org": "Phi Beta Sigma", "kind": "generated", "bucket": "generated_fraternity", "title": "Phi Beta Sigma — New Candidate (PBS-GEN-02_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/PBS-GEN-02_v2.jpg", "full_url": "assets/generated_fraternity/PBS-GEN-02_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Silver Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 30 years old with warm medium-brown skin, short defined natural curls on top with a clean fade, light neatly groomed stubble and mustache, easy natural smile, facing the camera; a crisp off-white heavyweight linen overshirt worn open over a clean solid deep royal-blue crewneck t-shirt, no patterns, no logos, no text"}, {"id": "IPT-01", "org": "Iota Phi Theta", "kind": "storefront", "bucket": "models", "title": "Iota Phi Theta Gold Dogtag with Chain", "handle": "iota-phi-theta-gold-dogtag-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-gold-dogtag__lifestyle_0101-2026-07-29_aitern_52798346002667.webp?v=1790786124", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-gold-dogtag__lifestyle_0101-2026-07-29_aitern_52798346002667.webp?v=1790786124", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-gold-dogtag__lifestyle_0101-2026-07-29_aitern_52798346002667.webp?v=1790786124", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Iota Phi Theta Gold Dogtag with Chain"}, {"id": "IPT-02", "org": "Iota Phi Theta", "kind": "storefront", "bucket": "models", "title": "Iota Phi Theta Shield Gold Necklace", "handle": "iota-phi-theta-shield-gold-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-shield-gold_lifestyle_0101_2026-10-27_aitern_53492160364779.webp?v=1793202742", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-shield-gold_lifestyle_0101_2026-10-27_aitern_53492160364779.webp?v=1793202742", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-shield-gold_lifestyle_0101_2026-10-27_aitern_53492160364779.webp?v=1793202742", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Iota Phi Theta Shield Gold Necklace"}, {"id": "IPT-03", "org": "Iota Phi Theta", "kind": "storefront", "bucket": "models", "title": "Iota Phi Theta Iced Out Gold Cuban Chain Necklace", "handle": "iota-phi-theta-iced-out-gold-cuban-chain-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-iced-out-gold-cuban-chain-necklace-lifestyle_0101-2026_aitern_53863809220843.webp?v=1794510362", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-iced-out-gold-cuban-chain-necklace-lifestyle_0101-2026_aitern_53863809220843.webp?v=1794510362", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/iota-phi-theta-iced-out-gold-cuban-chain-necklace-lifestyle_0101-2026_aitern_53863809220843.webp?v=1794510362", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "Neck Crop", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Iota Phi Theta Iced Out Gold Cuban Chain Necklace"}, {"id": "IPT-GEN-01_v1", "org": "Iota Phi Theta", "kind": "generated", "bucket": "generated_fraternity", "title": "Iota Phi Theta — New Candidate (IPT-GEN-01_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/IPT-GEN-01_v1.jpg", "full_url": "assets/generated_fraternity/IPT-GEN-01_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 45 years old with rich warm brown skin, distinguished clean-shaven bald head with a neatly groomed full beard showing subtle touches of grey, poised warm smile, facing the camera; a tailored dark espresso-brown structured blazer worn open over a clean solid dark charcoal-brown crewneck fine-knit shirt with a subtle plain warm antique-gold pocket square, no patterns, no logos, no text"}, {"id": "IPT-GEN-01_v2", "org": "Iota Phi Theta", "kind": "generated", "bucket": "generated_fraternity", "title": "Iota Phi Theta — New Candidate (IPT-GEN-01_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/IPT-GEN-01_v2.jpg", "full_url": "assets/generated_fraternity/IPT-GEN-01_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 45 years old with rich warm brown skin, distinguished clean-shaven bald head with a neatly groomed full beard showing subtle touches of grey, poised warm smile, facing the camera; a tailored dark espresso-brown structured blazer worn open over a clean solid dark charcoal-brown crewneck fine-knit shirt with a subtle plain warm antique-gold pocket square, no patterns, no logos, no text"}, {"id": "IPT-GEN-02_v1", "org": "Iota Phi Theta", "kind": "generated", "bucket": "generated_fraternity", "title": "Iota Phi Theta — New Candidate (IPT-GEN-02_v1)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/IPT-GEN-02_v1.jpg", "full_url": "assets/generated_fraternity/IPT-GEN-02_v1.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 33 years old with deep dark-brown skin, short neat locs pulled slightly back off the forehead, neatly trimmed chin beard and mustache, relaxed confident gaze, facing the camera; a rich gilded-camel suede overshirt worn open over a clean solid deep chocolate-brown heavyweight crewneck t-shirt, no patterns, no logos, no text"}, {"id": "IPT-GEN-02_v2", "org": "Iota Phi Theta", "kind": "generated", "bucket": "generated_fraternity", "title": "Iota Phi Theta — New Candidate (IPT-GEN-02_v2)", "handle": "", "shopify_url": "", "thumb_url": "assets/generated_fraternity/IPT-GEN-02_v2.jpg", "full_url": "assets/generated_fraternity/IPT-GEN-02_v2.jpg", "source": "gemini", "source_badge": "NEW AI · Gemini 3 Pro · 3:4 4K", "width": 3584, "height": 4800, "full_face": true, "framing_note": "", "eye_note": "", "recommended": true, "all5": false, "needs_cleanup": false, "included_traits": [], "excluded_traits": [], "gen_badges": ["Plain Gold Chain", "No Pendant", "No Text", "3584×4800"], "caption": "an African-American man about 33 years old with deep dark-brown skin, short neat locs pulled slightly back off the forehead, neatly trimmed chin beard and mustache, relaxed confident gaze, facing the camera; a rich gilded-camel suede overshirt worn open over a clean solid deep chocolate-brown heavyweight crewneck t-shirt, no patterns, no logos, no text"}, {"id": "GEN-01", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Ace Pavé Necklace", "handle": "ace-pave-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ace-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035871979.webp?v=1791217917", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ace-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035871979.webp?v=1791217917", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/ace-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035871979.webp?v=1791217917", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background"], "caption": "Ace Pavé Necklace"}, {"id": "GEN-02", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Anchor Pavé Necklace", "handle": "anchore-pave-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/anchor-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035708139.webp?v=1791217987", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/anchor-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035708139.webp?v=1791217987", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/anchor-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035708139.webp?v=1791217987", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background"], "caption": "Anchor Pavé Necklace"}, {"id": "GEN-04", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Dime Pavé Necklace", "handle": "dime-pave-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dime-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035937515.webp?v=1791216147", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dime-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035937515.webp?v=1791216147", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/dime-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035937515.webp?v=1791216147", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model"], "excluded_traits": [], "caption": "Dime Pavé Necklace"}, {"id": "GEN-05", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Eight Pavé Necklace", "handle": "eight-pave-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/eight-pave-necklace_lifestyle_0101-2026-07-29_aitern_52798346166507.webp?v=1790786590", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/eight-pave-necklace_lifestyle_0101-2026-07-29_aitern_52798346166507.webp?v=1790786590", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/eight-pave-necklace_lifestyle_0101-2026-07-29_aitern_52798346166507.webp?v=1790786590", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background", "clothing"], "caption": "Eight Pavé Necklace"}, {"id": "GEN-09", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Neo Pavé Necklace", "handle": "neo-pave-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/neo-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035609835.webp?v=1791217836", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/neo-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035609835.webp?v=1791217836", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/neo-pave-necklace_lifestyle_0101-2026-09-30_aitern_52906035609835.webp?v=1791217836", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background", "clothing"], "caption": "Neo Pavé Necklace"}, {"id": "GEN-12", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Paperclip Chain Gold", "handle": "paperclip-chain-gold", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/paperclip-chain-gold-necklace_lifestyle_0101-2026-10-19_aitern_53314048098539.webp?v=1792683711", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/paperclip-chain-gold-necklace_lifestyle_0101-2026-10-19_aitern_53314048098539.webp?v=1792683711", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/paperclip-chain-gold-necklace_lifestyle_0101-2026-10-19_aitern_53314048098539.webp?v=1792683711", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model"], "excluded_traits": ["background", "clothing"], "caption": "Paperclip Chain Gold"}, {"id": "GEN-16", "org": "General / Neutral", "kind": "storefront", "bucket": "models", "title": "Stella 18k Gold on Sterling Huggie Earrings", "handle": "stella-18k-gold-on-sterling-huggie-earrings", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/stella-huggie-gold-vermeil-earrings-model_aitern_53992664629483.webp?v=1794865696", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/stella-huggie-gold-vermeil-earrings-model_aitern_53992664629483.webp?v=1794865696", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/stella-huggie-gold-vermeil-earrings-model_aitern_53992664629483.webp?v=1794865696", "source": "drive", "source_badge": "1254×1254 Drive Master", "width": 1254, "height": 1254, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "facial_expression"], "excluded_traits": ["background"], "caption": "Stella 18k Gold on Sterling Huggie Earrings"}, {"id": "LNK-01", "org": "The Links", "kind": "storefront", "bucket": "models", "title": "Links 18k Rose Gold on Sterling Pendant (Chain Sold Separately)", "handle": "links-18k-rose-gold-on-sterling-pendant-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-rose-gold-vermeil-necklace__lifestyle_0101-2026-10-19_aitern_53314048033003.webp?v=1792686107", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-rose-gold-vermeil-necklace__lifestyle_0101-2026-10-19_aitern_53314048033003.webp?v=1792686107", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-rose-gold-vermeil-necklace__lifestyle_0101-2026-10-19_aitern_53314048033003.webp?v=1792686107", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Links 18k Rose Gold on Sterling Pendant (Chain Sold Separately)"}, {"id": "LNK-03", "org": "The Links", "kind": "storefront", "bucket": "models", "title": "Links Sterling Silver Pendant (Chain Sold Separately)", "handle": "links-sterling-silver-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-sterling-silver-pendant-necklace_lifestyle_0101-2026-10-19_aitern_53314047967467.webp?v=1792682012", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-sterling-silver-pendant-necklace_lifestyle_0101-2026-10-19_aitern_53314047967467.webp?v=1792682012", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-sterling-silver-pendant-necklace_lifestyle_0101-2026-10-19_aitern_53314047967467.webp?v=1792682012", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": ["facial_expression"], "caption": "Links Sterling Silver Pendant (Chain Sold Separately)"}, {"id": "LNK-02", "org": "The Links", "kind": "trait_ref", "bucket": "trait_refs", "title": "Links Brooch", "handle": "links-brooch", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-brooch_lifestyle_0101_2026-11-11_aitern_53863809122539.webp?v=1794518394", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-brooch_lifestyle_0101_2026-11-11_aitern_53863809122539.webp?v=1794518394", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/links-brooch_lifestyle_0101_2026-11-11_aitern_53863809122539.webp?v=1794518394", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": false, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["background", "clothing", "pose", "facial_expression"], "excluded_traits": ["model"], "caption": "Links Brooch"}, {"id": "JJ-01", "org": "Jack and Jill", "kind": "storefront", "bucket": "models", "title": "Jack and Jill Sterling Silver Pendant (Chain Sold Separately)", "handle": "jack-and-jill-sterling-silver-necklace", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/jack-and-jill-sterling-silver-necklace_lifestyle_0101-2026-10-19_aitern_53314048229611.webp?v=1792682636", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/jack-and-jill-sterling-silver-necklace_lifestyle_0101-2026-10-19_aitern_53314048229611.webp?v=1792682636", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/jack-and-jill-sterling-silver-necklace_lifestyle_0101-2026-10-19_aitern_53314048229611.webp?v=1792682636", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": ["background"], "caption": "Jack and Jill Sterling Silver Pendant (Chain Sold Separately)"}, {"id": "OES-01", "org": "Order of the Eastern Star", "kind": "storefront", "bucket": "models", "title": "Order of the Eastern Star Necklace", "handle": "order-of-the-eastern-star-necklace-1", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/0rder-of-the-eastern-star-necklace__lifestyle_0101-2026-10-19_aitern_53314048131307.webp?v=1792685463", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/0rder-of-the-eastern-star-necklace__lifestyle_0101-2026-10-19_aitern_53314048131307.webp?v=1792685463", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/0rder-of-the-eastern-star-necklace__lifestyle_0101-2026-10-19_aitern_53314048131307.webp?v=1792685463", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Order of the Eastern Star Necklace"}, {"id": "HBCU-01", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Alabama A&M University Bulldogs Pendant with Chain", "handle": "alabama-a-m-university-bulldogs-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alabama-a_m-university-bulldogs-mascot-necklace_lifestly_0101-2026-10_aitern_53492160430315.webp?v=1793289591", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alabama-a_m-university-bulldogs-mascot-necklace_lifestly_0101-2026-10_aitern_53492160430315.webp?v=1793289591", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/alabama-a_m-university-bulldogs-mascot-necklace_lifestly_0101-2026-10_aitern_53492160430315.webp?v=1793289591", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose"], "excluded_traits": [], "caption": "Alabama A&M University Bulldogs Pendant with Chain"}, {"id": "HBCU-02", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Bethune-Cookman University Wildcats Pendant with Chain", "handle": "bethune-cookman-university-wildcats-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/bethune-cookman-university-wildcats-necklace_lifestyle_0101_2026-10-2_aitern_53492160332011.webp?v=1793290807", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/bethune-cookman-university-wildcats-necklace_lifestyle_0101_2026-10-2_aitern_53492160332011.webp?v=1793290807", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/bethune-cookman-university-wildcats-necklace_lifestyle_0101_2026-10-2_aitern_53492160332011.webp?v=1793290807", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": [], "caption": "Bethune-Cookman University Wildcats Pendant with Chain"}, {"id": "HBCU-03", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Coppin State University Eagles Pendant with Chain", "handle": "coppin-state-university-eagles-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/coppin-state-university-eagles-mascot-necklace_lifestyle_0101-2026-10_aitern_53492160463083.webp?v=1793290127", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/coppin-state-university-eagles-mascot-necklace_lifestyle_0101-2026-10_aitern_53492160463083.webp?v=1793290127", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/coppin-state-university-eagles-mascot-necklace_lifestyle_0101-2026-10_aitern_53492160463083.webp?v=1793290127", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": true, "included_traits": ["model", "background", "clothing", "facial_expression"], "excluded_traits": ["pose"], "caption": "Coppin State University Eagles Pendant with Chain"}, {"id": "HBCU-04", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Delaware State University Hornets Pendant with Chain", "handle": "delaware-state-university-hornets-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/delaware-state-university-hornets-necklace_lifestyle_0101_2026-10-27_aitern_53492160626923.webp?v=1793286599", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/delaware-state-university-hornets-necklace_lifestyle_0101_2026-10-27_aitern_53492160626923.webp?v=1793286599", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/delaware-state-university-hornets-necklace_lifestyle_0101_2026-10-27_aitern_53492160626923.webp?v=1793286599", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Delaware State University Hornets Pendant with Chain"}, {"id": "HBCU-05", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Florida A&M University Rattlers Pendant with Chain", "handle": "florida-a-m-university-rattlers-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/florida-a_m-university-rattlers-mascot-necklace_lifestyle_0101-2026-1_aitern_53492160528619.webp?v=1793289486", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/florida-a_m-university-rattlers-mascot-necklace_lifestyle_0101-2026-1_aitern_53492160528619.webp?v=1793289486", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/florida-a_m-university-rattlers-mascot-necklace_lifestyle_0101-2026-1_aitern_53492160528619.webp?v=1793289486", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Florida A&M University Rattlers Pendant with Chain"}, {"id": "HBCU-06", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Grambling State University Tigers Pendant with Chain", "handle": "grambling-state-university-tigers-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/grambling-state-university-tigers-necklace_lifestyle_0101_2026-10-27_aitern_53492160954603.webp?v=1793286051", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/grambling-state-university-tigers-necklace_lifestyle_0101_2026-10-27_aitern_53492160954603.webp?v=1793286051", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/grambling-state-university-tigers-necklace_lifestyle_0101_2026-10-27_aitern_53492160954603.webp?v=1793286051", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": [], "caption": "Grambling State University Tigers Pendant with Chain"}, {"id": "HBCU-07", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Hampton University Pirates Pendant with Chain", "handle": "hampton-university-pirates-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/hampton-university-pirates-pendant-necklace_lifestyle_0101_2026-10-27_aitern_53492160561387.webp?v=1793204296", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/hampton-university-pirates-pendant-necklace_lifestyle_0101_2026-10-27_aitern_53492160561387.webp?v=1793204296", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/hampton-university-pirates-pendant-necklace_lifestyle_0101_2026-10-27_aitern_53492160561387.webp?v=1793204296", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Hampton University Pirates Pendant with Chain"}, {"id": "HBCU-08", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Howard University Bison Head Pendant with Chain", "handle": "howard-university-bison-head-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/howard-university-bison-necklace_lifestlyle_0101-2026-10-27_aitern_53492160495851.webp?v=1793290691", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/howard-university-bison-necklace_lifestlyle_0101-2026-10-27_aitern_53492160495851.webp?v=1793290691", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/howard-university-bison-necklace_lifestlyle_0101-2026-10-27_aitern_53492160495851.webp?v=1793290691", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Howard University Bison Head Pendant with Chain"}, {"id": "HBCU-09", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Morehouse Pendant in Stainless Steel (Chain Sold Separately)", "handle": "morehouse-pendant-in-stainless-steel-chain-sold-separately", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/morehouse-necklace_lifestyle_0101-2026-10-27_aitern_53492159021291.webp?v=1793290043", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/morehouse-necklace_lifestyle_0101-2026-10-27_aitern_53492159021291.webp?v=1793290043", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/morehouse-necklace_lifestyle_0101-2026-10-27_aitern_53492159021291.webp?v=1793290043", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Morehouse Pendant in Stainless Steel (Chain Sold Separately)"}, {"id": "HBCU-10", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Morgan State University Bears Pendant with Chain", "handle": "morgan-state-university-bears-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/morgan-state-university-bears-necklace_lifestyle_0101-2026-10-27_aitern_53492160397547.webp?v=1793289952", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/morgan-state-university-bears-necklace_lifestyle_0101-2026-10-27_aitern_53492160397547.webp?v=1793289952", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/morgan-state-university-bears-necklace_lifestyle_0101-2026-10-27_aitern_53492160397547.webp?v=1793289952", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": true, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Morgan State University Bears Pendant with Chain"}, {"id": "HBCU-11", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "Sterling Silver White Dress Pendant (Chain Sold Separately)", "handle": "sterling-silver-white-dress-pendant", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/1a4ba498-06a2-43ed-865d-96667ca2f629-46322985107691_a414e5ea-0b0d-4c5d-92e9-cf38fede76bf.webp?v=1757630746", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/1a4ba498-06a2-43ed-865d-96667ca2f629-46322985107691_a414e5ea-0b0d-4c5d-92e9-cf38fede76bf.webp?v=1757630746", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/1a4ba498-06a2-43ed-865d-96667ca2f629-46322985107691_a414e5ea-0b0d-4c5d-92e9-cf38fede76bf.webp?v=1757630746", "source": "shopify", "source_badge": "Shopify PNG (1024×1536)", "width": 1024, "height": 1536, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "clothing", "pose", "facial_expression"], "excluded_traits": [], "caption": "Sterling Silver White Dress Pendant (Chain Sold Separately)"}, {"id": "HBCU-12", "org": "HBCU", "kind": "storefront", "bucket": "models", "title": "University of Arkansas at Pine Bluff Golden Lions Pendant with Chain", "handle": "university-of-arkansas-at-pine-bluff-golden-lions-pendant-with-chain", "shopify_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/university-of-arkansas-at-pine-bluff-golden-lions-mascot-pendant-neck_aitern_53492160200939.webp?v=1793203574", "thumb_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/university-of-arkansas-at-pine-bluff-golden-lions-mascot-pendant-neck_aitern_53492160200939.webp?v=1793203574", "full_url": "https://cdn.shopify.com/s/files/1/1906/3453/files/university-of-arkansas-at-pine-bluff-golden-lions-mascot-pendant-neck_aitern_53492160200939.webp?v=1793203574", "source": "drive", "source_badge": "4000×4000 Drive Master", "width": 4000, "height": 4000, "full_face": true, "framing_note": "", "eye_note": "", "recommended": false, "all5": false, "needs_cleanup": false, "included_traits": ["model", "background", "clothing", "pose"], "excluded_traits": [], "caption": "University of Arkansas at Pine Bluff Golden Lions Pendant with Chain"}]};
+const STORAGE_KEY = "gratia_selected_assets_review_v1";
+
+let activeFilter = "all";
+let activeOrg = "ALL";
+let searchQuery = "";
+let reviewState = loadReviewState();
+let currentVisible = [];
+let lbIndex = -1;
+
+function loadReviewState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveReviewState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewState));
+  } catch (_) {}
+}
+
+function getItemReview(id) {
+  return reviewState[id] || { decision: "neutral", note: "" };
+}
+
+function cycleDecision(id) {
+  const cur = getItemReview(id);
+  const next = cur.decision === "neutral" ? "keep" : cur.decision === "keep" ? "drop" : "neutral";
+  if (next === "neutral" && !cur.note) {
+    delete reviewState[id];
+  } else {
+    reviewState[id] = { decision: next, note: cur.note || "" };
+  }
+  saveReviewState();
+  renderGrid();
+}
+
+function setNote(id, note) {
+  const cur = getItemReview(id);
+  if (cur.decision === "neutral" && !note.trim()) {
+    delete reviewState[id];
+  } else {
+    reviewState[id] = { decision: cur.decision, note };
+  }
+  saveReviewState();
+}
+
+function shopifyThumb(url) {
+  if (!url) return "";
+  return url.includes("?") ? `${url}&width=800` : `${url}?width=800`;
+}
+
+function escHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function matchesFilter(item) {
+  if (activeOrg !== "ALL" && item.org !== activeOrg) return false;
+  if (activeFilter === "storefront" && item.kind !== "storefront") return false;
+  if (activeFilter === "generated" && item.kind !== "generated") return false;
+  if (activeFilter === "trait_ref" && item.kind !== "trait_ref") return false;
+  if (activeFilter === "full_face" && !item.full_face) return false;
+  if (activeFilter === "all5" && !item.all5) return false;
+  if (activeFilter === "needs_cleanup" && !item.needs_cleanup) return false;
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    const hay = `${item.id} ${item.org} ${item.title} ${item.caption} ${item.source_badge} ${item.framing_note}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function renderOrgBar() {
+  const bar = document.getElementById("orgBar");
+  const countsByOrg = {};
+  DATA.items.forEach((it) => {
+    countsByOrg[it.org] = (countsByOrg[it.org] || 0) + 1;
+  });
+  const pills = [`<button class="ochip ${activeOrg === "ALL" ? "active" : ""}" data-org="ALL">All Orgs (${DATA.items.length})</button>`];
+  DATA.orgs.forEach((org) => {
+    const n = countsByOrg[org] || 0;
+    pills.push(`<button class="ochip ${activeOrg === org ? "active" : ""}" data-org="${escHtml(org)}">${escHtml(org)} (${n})</button>`);
+  });
+  bar.innerHTML = pills.join("");
+  bar.querySelectorAll(".ochip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeOrg = btn.dataset.org;
+      renderOrgBar();
+      renderGrid();
+    });
+  });
+}
+
+function buildTraitPills(item) {
+  if (item.kind === "generated") {
+    return (item.gen_badges || [])
+      .map((t) => `<span class="pill neu">${escHtml(t)}</span>`)
+      .join("");
+  }
+  const inc = (item.included_traits || []).map(
+    (t) => `<span class="pill inc">${escHtml(DATA.trait_labels[t] || t)}</span>`
+  );
+  const exc = (item.excluded_traits || []).map(
+    (t) => `<span class="pill exc">&times; ${escHtml(DATA.trait_labels[t] || t)}</span>`
+  );
+  return inc.concat(exc).join("");
+}
+
+function renderGrid() {
+  currentVisible = DATA.items.filter(matchesFilter);
+  document.getElementById("visibleCount").textContent = `${currentVisible.length} shown`;
+
+  const main = document.getElementById("mainWrap");
+  if (!currentVisible.length) {
+    main.innerHTML = `<div class="empty-state">No assets match that filter. Try clearing the search or switching filters.</div>`;
+    return;
+  }
+
+  const groups = [];
+  const byOrg = new Map();
+  currentVisible.forEach((it) => {
+    if (!byOrg.has(it.org)) byOrg.set(it.org, []);
+    byOrg.get(it.org).push(it);
+  });
+  DATA.orgs.forEach((org) => {
+    if (byOrg.has(org)) groups.push([org, byOrg.get(org)]);
+  });
+
+  let flatIdx = 0;
+  const html = groups.map(([org, list]) => {
+    const castNote = DATA.casting_notes[org]
+      ? `<p class="cast-note">${escHtml(DATA.casting_notes[org])}</p>`
+      : "";
+    const sfCount = list.filter((x) => x.kind === "storefront").length;
+    const genCount = list.filter((x) => x.kind === "generated").length;
+    const refCount = list.filter((x) => x.kind === "trait_ref").length;
+    const metaParts = [];
+    if (sfCount) metaParts.push(`${sfCount} storefront`);
+    if (genCount) metaParts.push(`${genCount} new AI`);
+    if (refCount) metaParts.push(`${refCount} trait ref`);
+
+    const cards = list.map((item) => {
+      const idx = flatIdx++;
+      const rev = getItemReview(item.id);
+      const decClass = rev.decision === "keep" ? "state-keep" : rev.decision === "drop" ? "state-drop" : "";
+      const btnClass = rev.decision === "keep" ? "keep" : rev.decision === "drop" ? "drop" : "";
+      const btnText = rev.decision === "keep" ? "Keep" : rev.decision === "drop" ? "Drop" : "Neutral";
+      const imgSrc = item.kind === "generated" ? item.thumb_url : shopifyThumb(item.thumb_url);
+      const topLeft = item.kind === "generated"
+        ? `<span class="badge-top-left ai">NEW AI RENDER</span>`
+        : item.kind === "trait_ref"
+          ? `<span class="badge-top-left">TRAIT REF ONLY</span>`
+          : "";
+      const topRight = item.recommended
+        ? `<span class="badge-top-right">&#9733; Recommended</span>`
+        : "";
+      const srcPill = `<span class="pill ${item.kind === "generated" ? "src-ai" : "src-drive"}">${escHtml(item.source_badge)}</span>`;
+      const warnPills = [];
+      if (item.framing_note) warnPills.push(`<span class="pill warn">${escHtml(item.framing_note)}</span>`);
+      if (item.eye_note) warnPills.push(`<span class="pill warn">${escHtml(item.eye_note)}</span>`);
+      if (item.kind === "trait_ref") warnPills.push(`<span class="pill trait-ref">Model Excluded</span>`);
+
+      return `
+        <article class="card ${decClass}">
+          <div class="img-wrap" data-lb-idx="${idx}">
+            <img src="${escHtml(imgSrc)}" alt="${escHtml(item.id)}" loading="lazy" />
+            ${topLeft}
+            ${topRight}
+          </div>
+          <div class="body">
+            <div class="id-row">
+              <span class="asset-id">${escHtml(item.id)}</span>
+              <div class="info-pills">${srcPill}${warnPills.join("")}</div>
+            </div>
+            <div class="traits-wrap">${buildTraitPills(item)}</div>
+            <div class="caption">${escHtml(item.caption)}</div>
+            <div class="review-row">
+              <button class="state-btn ${btnClass}" data-toggle-id="${escHtml(item.id)}" type="button">${btnText}</button>
+              <input class="note-input" data-note-id="${escHtml(item.id)}" type="text" placeholder="Optional note..." value="${escHtml(rev.note)}" />
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <section class="org-sec">
+        <div class="org-head">
+          <h2>${escHtml(org)}</h2>
+          <span class="org-meta">${metaParts.join(" · ")} (${list.length})</span>
+        </div>
+        ${castNote}
+        <div class="grid">${cards}</div>
+      </section>`;
+  }).join("");
+
+  main.innerHTML = html;
+
+  main.querySelectorAll(".img-wrap").forEach((el) => {
+    el.addEventListener("click", () => openLightbox(Number(el.dataset.lbIdx)));
+  });
+  main.querySelectorAll("[data-toggle-id]").forEach((btn) => {
+    btn.addEventListener("click", () => cycleDecision(btn.dataset.toggleId));
+  });
+  main.querySelectorAll("[data-note-id]").forEach((inp) => {
+    inp.addEventListener("input", () => setNote(inp.dataset.noteId, inp.value));
+  });
+}
+
+function openLightbox(idx) {
+  if (idx < 0 || idx >= currentVisible.length) return;
+  lbIndex = idx;
+  const item = currentVisible[idx];
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lbTitle").textContent = `${item.id} — ${item.org} (${idx + 1}/${currentVisible.length})`;
+  document.getElementById("lbImg").src = item.full_url;
+  document.getElementById("lbMeta").textContent = `${item.source_badge}${item.caption ? " · " + item.caption : ""}`;
+  const rev = getItemReview(item.id);
+  const actions = document.getElementById("lbActions");
+  actions.innerHTML = `<button class="lb-close" id="lbToggle" type="button">Mark: ${rev.decision.toUpperCase()}</button>`;
+  document.getElementById("lbToggle").onclick = () => {
+    cycleDecision(item.id);
+    openLightbox(lbIndex);
+  };
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  lbIndex = -1;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function buildExportJson() {
+  const kept = [];
+  const dropped = [];
+  const notes = [];
+  Object.entries(reviewState).forEach(([id, v]) => {
+    if (v.decision === "keep") kept.push(id);
+    if (v.decision === "drop") dropped.push(id);
+    if (v.note && v.note.trim()) notes.push({ id, decision: v.decision, note: v.note.trim() });
+  });
+  return JSON.stringify({
+    reviewed_at: new Date().toISOString(),
+    keep: kept,
+    drop: dropped,
+    notes,
+  }, null, 2);
+}
+
+document.querySelectorAll("#filterBar .fchip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#filterBar .fchip").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderGrid();
+  });
+});
+
+document.getElementById("searchBox").addEventListener("input", (e) => {
+  searchQuery = e.target.value.trim();
+  renderGrid();
+});
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => {
+  if (lbIndex > 0) openLightbox(lbIndex - 1);
+});
+document.getElementById("lbNext").addEventListener("click", () => {
+  if (lbIndex < currentVisible.length - 1) openLightbox(lbIndex + 1);
+});
+document.addEventListener("keydown", (e) => {
+  if (lbIndex < 0) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft" && lbIndex > 0) openLightbox(lbIndex - 1);
+  if (e.key === "ArrowRight" && lbIndex < currentVisible.length - 1) openLightbox(lbIndex + 1);
+});
+
+let touchX = null;
+document.getElementById("lbStage").addEventListener("touchstart", (e) => {
+  touchX = e.changedTouches[0].clientX;
+}, { passive: true });
+document.getElementById("lbStage").addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (dx > 50 && lbIndex > 0) openLightbox(lbIndex - 1);
+  if (dx < -50 && lbIndex < currentVisible.length - 1) openLightbox(lbIndex + 1);
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildExportJson());
+    showToast("Copied JSON feedback");
+  } catch (_) {
+    showToast("Copy blocked — use Export JSON");
+  }
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([buildExportJson()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gratia-selected-assets-feedback.json";
+  a.click();
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const text = buildExportJson();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Gratia Selected Assets Feedback", text });
+      return;
+    } catch (_) {}
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Copied JSON feedback");
+  } catch (_) {
+    showToast("Use Export JSON");
+  }
+});
+
+renderOrgBar();
+renderGrid();
+</script>
+</body>
+</html>
