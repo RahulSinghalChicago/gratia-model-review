@@ -35,7 +35,7 @@
   }
   button { touch-action: manipulation; font-family: inherit; }
   a { color: inherit; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 12px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 12px; }
   @media (min-width: 780px) { .wrap { padding: 0 16px; } }
 
   header {
@@ -161,61 +161,54 @@
   .org-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; }
   .org-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-  details.existing-ref {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    padding: 7px 10px;
-  }
-  details.existing-ref summary {
-    cursor: pointer;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #334155;
-    user-select: none;
-  }
-  .ref-strip {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-top: 8px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .ref-item {
-    flex: 0 0 auto;
-    width: 82px;
-    text-align: center;
-  }
-  .ref-item img {
-    width: 82px;
-    height: 82px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    display: block;
-    background: #f1f5f9;
-  }
-  .ref-id {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    margin-top: 3px;
-  }
-  .ref-note {
-    display: block;
-    font-size: 10px;
-    color: var(--muted);
-  }
-
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 12px;
   }
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
+  }
+
+  .card.ref-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .ref-media-stage {
+    padding: 8px 8px 0;
+  }
+  .ref-badge {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(51, 65, 85, 0.9);
+    color: #ffffff;
+  }
+  .ref-warn-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--gold-bg);
+    color: var(--gold-ink);
+    border: 1px solid var(--gold-bd);
+  }
+  .badge.approved-ref {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+  }
+  .ref-title {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
   }
 
   .card {
@@ -480,7 +473,7 @@
   <div class="wrap head-row">
     <div>
       <h1>New Fraternity Models — Partner Review</h1>
-      <p class="sub">Tap traits to cycle Neutral &rarr; Include &rarr; Exclude &middot; Auto-saves on this device</p>
+      <p class="sub">Existing approved models shown alongside new renders for side-by-side comparison &middot; Auto-saves on this device</p>
     </div>
     <nav class="nav-links">
       <a href="selected.html">All Selected Assets</a>
@@ -533,6 +526,7 @@ const STORAGE_KEY = "gratia_fraternity_model_review_v1";
 let viewMode = "audited";
 let store = loadStore();
 let visibleItems = [];
+let lightboxItems = [];
 let lbIdx = -1;
 
 function loadStore() {
@@ -616,7 +610,7 @@ function escHtml(s) {
 
 function thumbShopify(url) {
   if (!url) return "";
-  return url.includes("?") ? `${url}&width=360` : `${url}?width=360`;
+  return url.includes("?") ? `${url}&width=800` : `${url}?width=800`;
 }
 
 function updateProgress() {
@@ -627,6 +621,7 @@ function updateProgress() {
 
 function render() {
   visibleItems = viewMode === "audited" ? DATA.items.filter((x) => x.is_audited) : DATA.items;
+  lightboxItems = [];
   updateProgress();
 
   const main = document.getElementById("mainWrap");
@@ -636,23 +631,45 @@ function render() {
     const list = visibleItems.filter((x) => x.org === org);
     if (!list.length) return "";
     const existing = DATA.existing_by_org[org] || [];
-    const refHtml = existing.length ? `
-      <details class="existing-ref">
-        <summary>Existing approved full-face ${escHtml(org)} models (${existing.length}) &mdash; tap to compare</summary>
-        <div class="ref-strip">
-          ${existing.map((r) => `
-            <div class="ref-item">
+
+    const existingCardsHtml = existing.map((r) => {
+      const idx = flatIdx++;
+      lightboxItems.push({
+        id: r.id,
+        org,
+        img_url: r.url,
+        caption: `Existing Approved (${r.note || "Full-Face"}) — ${r.title}`,
+      });
+      const warnBadge = r.note ? `<span class="ref-warn-badge">${escHtml(r.note)}</span>` : "";
+      return `
+        <article class="card ref-card">
+          <div class="ref-media-stage">
+            <div class="img-wrap" data-lb-idx="${idx}">
               <img src="${escHtml(thumbShopify(r.url))}" alt="${escHtml(r.id)}" loading="lazy" />
-              <span class="ref-id">${escHtml(r.id)}</span>
-              ${r.note ? `<span class="ref-note">${escHtml(r.note)}</span>` : ""}
+              <span class="ref-badge">EXISTING APPROVED</span>
+              ${warnBadge}
             </div>
-          `).join("")}
-        </div>
-      </details>
-    ` : "";
+          </div>
+          <div class="card-foot">
+            <div class="id-row">
+              <span class="asset-id">${escHtml(r.id)}</span>
+              <div class="badges">
+                <span class="badge approved-ref">Approved 5/5 Ref</span>
+              </div>
+            </div>
+            <div class="ref-title">${escHtml(r.title)}</div>
+          </div>
+        </article>`;
+    }).join("");
 
     const cardsHtml = list.map((item) => {
       const idx = flatIdx++;
+      lightboxItems.push({
+        id: item.id,
+        org: item.org,
+        img_url: item.img_url,
+        caption: item.caption,
+      });
       const entry = getEntry(item.id);
       const topBadge = item.is_audited
         ? `<span class="star-badge">&#9733; Audited (${item.audit_score.toFixed(2)}/10)</span>`
@@ -700,14 +717,15 @@ function render() {
         </article>`;
     }).join("");
 
+    const totalOrgChars = existing.length + list.length;
+    const orgSummary = `${existing.length} existing + ${list.length} new (${totalOrgChars} total)`;
     return `
       <section class="org-sec">
         <div class="org-head">
           <h2>${escHtml(org)}</h2>
-          <span class="org-meta">${list.length} option${list.length === 1 ? "" : "s"}</span>
+          <span class="org-meta">${orgSummary}</span>
         </div>
-        ${refHtml}
-        <div class="grid">${cardsHtml}</div>
+        <div class="grid">${existingCardsHtml}${cardsHtml}</div>
       </section>`;
   }).join("");
 
@@ -731,10 +749,10 @@ function render() {
 }
 
 function openLightbox(idx) {
-  if (idx < 0 || idx >= visibleItems.length) return;
+  if (idx < 0 || idx >= lightboxItems.length) return;
   lbIdx = idx;
-  const item = visibleItems[idx];
-  document.getElementById("lbTitle").textContent = `${item.id} — ${item.org} (${idx + 1}/${visibleItems.length})`;
+  const item = lightboxItems[idx];
+  document.getElementById("lbTitle").textContent = `${item.id} — ${item.org} (${idx + 1}/${lightboxItems.length})`;
   document.getElementById("lbImg").src = item.img_url;
   document.getElementById("lbMeta").textContent = item.caption;
   const lb = document.getElementById("lightbox");
@@ -828,13 +846,13 @@ document.getElementById("lbPrev").addEventListener("click", () => {
   if (lbIdx > 0) openLightbox(lbIdx - 1);
 });
 document.getElementById("lbNext").addEventListener("click", () => {
-  if (lbIdx < visibleItems.length - 1) openLightbox(lbIdx + 1);
+  if (lbIdx < lightboxItems.length - 1) openLightbox(lbIdx + 1);
 });
 document.addEventListener("keydown", (e) => {
   if (lbIdx < 0) return;
   if (e.key === "Escape") closeLightbox();
   if (e.key === "ArrowLeft" && lbIdx > 0) openLightbox(lbIdx - 1);
-  if (e.key === "ArrowRight" && lbIdx < visibleItems.length - 1) openLightbox(lbIdx + 1);
+  if (e.key === "ArrowRight" && lbIdx < lightboxItems.length - 1) openLightbox(lbIdx + 1);
 });
 
 let touchX = null;
@@ -846,7 +864,7 @@ document.getElementById("lbStage").addEventListener("touchend", (e) => {
   const dx = e.changedTouches[0].clientX - touchX;
   touchX = null;
   if (dx > 50 && lbIdx > 0) openLightbox(lbIdx - 1);
-  if (dx < -50 && lbIdx < visibleItems.length - 1) openLightbox(lbIdx + 1);
+  if (dx < -50 && lbIdx < lightboxItems.length - 1) openLightbox(lbIdx + 1);
 });
 
 render();
